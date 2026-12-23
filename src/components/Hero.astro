@@ -1,131 +1,124 @@
 ---
-import { Image } from 'astro:assets';
-import { img } from '../lib/images';
 import { waLink } from '../data/site';
-const hero = img('hero');
+
+const heroWaText = 'Hola Soluweb! Quiero mi diagnóstico gratis.';
+
+const HERO_METRICS = [
+  { value: '< 2 seg', label: 'Respuesta en WhatsApp con IA' },
+  { value: '1–3 sem', label: 'Tu sistema listo y funcionando' },
+  { value: '100%', label: 'Propio, sin licencias mensuales' },
+];
 ---
 
-<section class="relative isolate overflow-hidden pt-28 pb-24 lg:pt-36 lg:pb-32">
-  <div class="grid-bg absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
-  <div class="absolute -top-40 left-1/2 -z-10 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-brand/25 blur-[140px]"></div>
+<section class="relative isolate overflow-hidden pt-30 pb-16 lg:pt-38 lg:pb-20">
+  <div class="grid-bg absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_80%)]"></div>
+  <div class="pointer-events-none absolute -top-24 right-0 -z-10 h-[460px] w-[560px] rounded-full bg-brand/18 blur-[130px]"></div>
 
-  <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.02fr_1.08fr] lg:px-8">
-    <div class="reveal">
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur">
-        <span class="relative flex size-2">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-spark opacity-75"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-spark"></span>
-        </span>
-        Agentes IA para WhatsApp + Automatización + CRM & ERP
-      </div>
-
-      <h1 class="mt-6 text-4xl leading-[1.05] font-black sm:text-5xl lg:text-[4.1rem]">
-        Tu negocio,<br />
-        en <span class="skew-tag mx-1">piloto</span><br class="sm:hidden" /> automático.
-      </h1>
-
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
-        Incorporamos <strong class="text-white">inteligencia artificial</strong>, automatizaciones, CRM y sistemas de gestión a medida para que tu
-        empresa venda 24/7, atienda en segundos y deje de perder horas en planillas y tareas repetitivas.
-      </p>
-
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a href={waLink('Hola Soluweb! Quiero un diagnóstico gratis para automatizar mi negocio.')} target="_blank" rel="noopener" class="btn-primary !px-7 !py-4 !text-base">
-          Diagnóstico gratis por WhatsApp
-          <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4L15.6 11H2a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"></path></svg>
-        </a>
-        <a href="#resultados" class="btn-ghost !px-6 !py-4 !text-base">
-          <span class="size-2 rounded-full bg-emerald-400"></span>
-          Ver capturas reales
-        </a>
-      </div>
-
-      <!-- Mini tira de confianza con avatares y valoración -->
-      <div class="mt-9 flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 backdrop-blur sm:inline-flex">
-        <div class="flex -space-x-2.5">
-          <span class="grid size-9 place-items-center rounded-full border-2 border-ink bg-brand text-xs font-extrabold text-white">MG</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-ink bg-emerald-600 text-xs font-extrabold text-white">CS</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-ink bg-indigo-600 text-xs font-extrabold text-white">LP</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-ink bg-amber-500 text-xs font-extrabold text-ink">+40</span>
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider whitespace-nowrap text-ink-200 uppercase sm:text-[11px]">
+          <span class="relative flex size-2 shrink-0">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-spark opacity-75"></span>
+            <span class="relative inline-flex size-2 rounded-full bg-spark"></span>
+          </span>
+          <span data-cms="hero-badge">Webs · IA · Automatización · LATAM</span>
         </div>
-        <div class="text-xs">
-          <div class="flex items-center gap-1 font-bold text-spark">
-            <span>★★★★★</span>
-            <span class="text-white">Empresas automatizadas en Argentina</span>
-          </div>
-          <p class="text-ink-300">Respuesta en 2 seg · +64% conversión en WhatsApp</p>
-        </div>
-      </div>
 
-      <dl class="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-7">
-        <div><dt class="text-xs text-ink-400">Atención IA</dt><dd class="font-display text-2xl font-extrabold text-white">24/7</dd></div>
-        <div><dt class="text-xs text-ink-400">Ahorro medio</dt><dd class="font-display text-2xl font-extrabold text-spark">-20h/sem</dd></div>
-        <div><dt class="text-xs text-ink-400">Diagnóstico</dt><dd class="font-display text-2xl font-extrabold text-white">Sin costo</dd></div>
-      </dl>
-    </div>
+        <h1 class="mt-6 text-4xl leading-[1.03] font-black sm:text-5xl lg:text-[4rem]">
+          <span data-cms="hero-line1">Más ventas,</span><br />
+          <span data-cms="hero-highlight" class="skew-tag mx-1 my-1">menos trabajo</span><br />
+          <span data-cms="hero-line2">manual.</span>
+        </h1>
 
-    <div class="reveal relative lg:pl-4">
-      <div class="absolute inset-4 -z-10 -skew-x-12 rounded-[2.2rem] bg-brand/35 blur-3xl"></div>
-
-      <!-- Marco principal con imagen del ecosistema en vivo -->
-      <div class="group relative overflow-hidden rounded-[2rem] border border-white/15 bg-ink-800 shadow-[0_25px_70px_-15px_rgba(15,51,255,0.45)]">
-        {
-          hero ? (
-            <Image
-              src={hero}
-              alt="Ecosistema Soluweb en vivo: WhatsApp IA respondiendo en 2 segundos, CRM comercial, ERP con facturación ARCA y mensajes de clientes"
-              widths={[640, 960, 1280]}
-              sizes="(min-width: 1024px) 52vw, 100vw"
-              loading="eager"
-              fetchpriority="high"
-              class="w-full transition duration-700 group-hover:scale-[1.02]"
-            />
-          ) : (
-            <div class="aspect-video w-full bg-ink-700" />
-          )
-        }
-      </div>
-
-      <!-- Tarjeta Flotante 1 (Arriba Derecha): Audio de WhatsApp procesado en vivo -->
-      <div class="absolute -top-6 right-3 z-20 hidden animate-float items-center gap-3 rounded-2xl border border-emerald-400/35 bg-[#0F1922]/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:flex">
-        <span class="relative grid size-9 place-items-center rounded-full bg-emerald-500/20 text-emerald-400">
-          <span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/30"></span>
-          <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
-        </span>
-        <div>
-          <div class="flex items-center gap-2">
-            <p class="text-[11px] font-bold tracking-wider text-emerald-400 uppercase">WhatsApp IA · En vivo</p>
-            <span class="flex items-center gap-0.5 h-3">
-              <span class="wave-bar h-3 w-0.5 rounded-full bg-emerald-400" style="animation-delay:0s"></span>
-              <span class="wave-bar h-3 w-0.5 rounded-full bg-emerald-400" style="animation-delay:0.2s"></span>
-              <span class="wave-bar h-3 w-0.5 rounded-full bg-emerald-400" style="animation-delay:0.4s"></span>
-              <span class="wave-bar h-3 w-0.5 rounded-full bg-emerald-400" style="animation-delay:0.1s"></span>
-            </span>
-          </div>
-          <p class="text-xs font-semibold text-white">Audio de 0:34 respondido y agendado</p>
-        </div>
-      </div>
-
-      <!-- Tarjeta Flotante 2 (Abajo Izquierda): Captura flotante de mensaje de cliente -->
-      <div class=" (animate-float-reverse) absolute -bottom-8 -left-4 z-20 hidden max-w-xs animate-float-reverse rounded-2xl border border-brand/50 bg-[#101826]/95 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md sm:block">
-        <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-          <div class="flex items-center gap-2">
-            <span class="grid size-7 place-items-center rounded-full bg-brand text-[11px] font-black text-white">LP</span>
-            <div>
-              <p class="text-xs font-bold text-white">Lucas Paz · Clínica San Martín</p>
-              <p class="text-[10px] text-emerald-400">WhatsApp · recién</p>
-            </div>
-          </div>
-          <span class="rounded-full bg-spark/15 px-2 py-0.5 text-[10px] font-bold text-spark">CLIENTE</span>
-        </div>
-        <p class="mt-2 text-xs leading-snug text-ink-200">
-          “Cristian! El asistente confirmó <strong class="text-white">14 turnos el domingo</strong> sin que toquemos el teléfono 🙌🔥”
+        <p data-cms="hero-subtitle" class="mt-6 max-w-lg text-lg leading-relaxed text-ink-300">
+          Creamos tu web, ponemos IA a responder tu WhatsApp y ordenamos tus ventas en un CRM. Todo a medida.
         </p>
-        <div class="mt-1.5 flex items-center justify-end gap-1 text-[10px] text-sky-400">
-          <span class="text-ink-400">21:18</span>
-          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1.5 12.5l4 4 8.5-8.5M9 12.5l4 4 8.5-8.5"/></svg>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href={waLink(heroWaText)}
+            data-cms-wa
+            data-cms-wa-text={heroWaText}
+            target="_blank"
+            rel="noopener"
+            data-track="hero_cta_primary"
+            class="btn-primary !px-7 !py-4 !text-base"
+          >
+            <span data-cms="hero-cta-primary">Pedí tu diagnóstico gratis</span>
+            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M11.3 3.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4L15.6 11H2a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"></path>
+            </svg>
+          </a>
+          <a href="#demo" data-track="hero_cta_demo" class="btn-ghost !px-6 !py-4 !text-base">
+            <span data-cms="hero-cta-secondary">Ver cómo funciona</span>
+          </a>
         </div>
+
+        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-400">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="size-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" />
+            </svg>
+            Respuesta en el día
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="size-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" />
+            </svg>
+            Sin compromiso
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="size-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" />
+            </svg>
+            Hablás directo con quien lo hace
+          </span>
+        </p>
+      </div>
+
+      <div class="reveal relative flex flex-col items-center">
+        <div class="relative mx-auto w-full max-w-[290px]">
+          <div class="relative aspect-[9/16] w-full overflow-hidden rounded-[2.4rem] border-[10px] border-ink-700 bg-ink-800 shadow-[0_25px_70px_-20px_rgba(15,51,255,0.45)] ring-1 ring-white/15">
+            <div class="pointer-events-none absolute top-1.5 left-1/2 z-10 h-3 w-16 -translate-x-1/2 rounded-full bg-black/90" aria-hidden="true"></div>
+            <video
+              src="/media/hero-whatsapp-ia.mp4"
+              poster="/media/hero-whatsapp-ia.webp"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="size-full object-cover"
+              aria-label="Simulación de un asistente IA respondiendo en WhatsApp"
+            ></video>
+          </div>
+
+          <div class="pointer-events-none absolute top-14 -left-24 z-20 hidden items-center gap-2 rounded-full border border-white/15 bg-[#0D121D]/92 px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-ink-100 shadow-xl backdrop-blur sm:flex">
+            <span class="size-2 rounded-full bg-spark"></span>
+            24/7 activo
+          </div>
+
+          <div class="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/30 bg-[#0D121D]/95 px-4 py-1.5 text-xs font-semibold whitespace-nowrap text-white shadow-xl backdrop-blur">
+            <span class="size-2 rounded-full bg-emerald-400"></span>
+            Respondido en 2 seg
+          </div>
+        </div>
+
+        <p class="mt-6 text-center text-xs text-ink-400">Simulación ilustrativa</p>
       </div>
     </div>
+
+    <!-- Métricas minimalistas -->
+    <dl class="reveal mt-14 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3 sm:gap-8">
+      {
+        HERO_METRICS.map((m) => (
+          <div class="flex items-baseline gap-4 sm:flex-col sm:gap-1">
+            <dt class="order-2 text-sm text-ink-400">{m.label}</dt>
+            <dd class="order-1 font-display text-2xl font-black text-white sm:text-3xl">{m.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>

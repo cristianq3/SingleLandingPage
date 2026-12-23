@@ -1,0 +1,589 @@
+---
+import { PORTFOLIO_CASES } from '../data/site';
+---
+
+<section id="laboratorio" class="relative overflow-hidden py-24 lg:py-32">
+  <div class="pointer-events-none absolute top-1/4 left-1/2 -z-10 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand/12 blur-[140px]"></div>
+
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <span class="eyebrow">Laboratorio Interactivo · Demo en Vivo</span>
+      <h2 class="mt-4 text-3xl font-black sm:text-5xl">
+        Sin capturas de chat inventadas. <span class="skew-tag">Probá</span> la tecnología en vivo.
+      </h2>
+      <p class="mt-4 text-lg text-ink-300">
+        Elegí una de las 4 arquitecturas reales de Soluweb para ver cómo operan nuestros clipeadores, motores de noticias, diseño web de autor y CRM integrado.
+      </p>
+    </div>
+
+    <!-- Consola de 4 Tabs Interactivos -->
+    <div class="studio-card reveal mt-14 overflow-hidden p-4 sm:p-7">
+      <!-- Barra de Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4" role="tablist" aria-label="Simulador de sistemas Soluweb">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-lab-tab="clipper"
+          data-track="lab_tab_clipper"
+          class="lab-tab cursor-pointer rounded-xl border border-brand bg-brand px-4 py-2.5 font-display text-xs font-extrabold text-white transition sm:text-sm"
+        >
+          01 · Clipeador IA 9:16
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-lab-tab="news"
+          data-track="lab_tab_news"
+          class="lab-tab cursor-pointer rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 font-display text-xs font-extrabold text-ink-300 transition hover:text-white sm:text-sm"
+        >
+          02 · Noticias Automáticas
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-lab-tab="web"
+          data-track="lab_tab_web"
+          class="lab-tab cursor-pointer rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 font-display text-xs font-extrabold text-ink-300 transition hover:text-white sm:text-sm"
+        >
+          03 · Web de Autor vs. Genérica
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-lab-tab="crm"
+          data-track="lab_tab_crm"
+          class="lab-tab cursor-pointer rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 font-display text-xs font-extrabold text-ink-300 transition hover:text-white sm:text-sm"
+        >
+          04 · Captura &amp; CRM en Vivo
+        </button>
+      </div>
+
+      <!-- TAB 1: CLIPEADOR IA 9:16 -->
+      <div data-lab-panel="clipper" class="lab-panel mt-6 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div>
+          <span class="font-mono text-xs font-bold text-spark uppercase">SIMULADOR DE DETECCIÓN VIRAL EN STREAMING</span>
+          <h3 class="mt-2 text-2xl font-black">Elegí un momento del stream en vivo:</h3>
+          <p class="mt-2 text-sm text-ink-300">
+            El motor transcribe el vivo en tiempo real, detecta picos de retención y genera automáticamente el corte vertical con tracking facial y subtítulos con tu branding.
+          </p>
+
+          <div class="mt-6 space-y-3" id="clipper-moments">
+            <button
+              type="button"
+              data-moment="debate"
+              class="clipper-moment flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-brand bg-brand/15 p-4 text-left transition"
+            >
+              <div>
+                <p class="font-mono text-xs font-bold text-spark">00:24:10 · DEBATE EN MESA</p>
+                <p class="mt-1 text-sm font-bold text-white">“Por qué las pymes pierden el 60% de los leads por web lenta”</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-emerald-500/20 px-3 py-1 font-mono text-xs font-bold text-emerald-400">Score 92</span>
+            </button>
+
+            <button
+              type="button"
+              data-moment="viral"
+              class="clipper-moment flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-left transition hover:border-white/25"
+            >
+              <div>
+                <p class="font-mono text-xs font-bold text-brand-300">01:12:45 · REMATE VIRAL</p>
+                <p class="mt-1 text-sm font-bold text-white">“Mostramos en vivo cuánto tarda nuestra IA en clipear este programa”</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-spark/20 px-3 py-1 font-mono text-xs font-bold text-spark">Score 98</span>
+            </button>
+
+            <button
+              type="button"
+              data-moment="entrevista"
+              class="clipper-moment flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-left transition hover:border-white/25"
+            >
+              <div>
+                <p class="font-mono text-xs font-bold text-sky-400">01:54:02 · ENTREVISTA CENTRAL</p>
+                <p class="mt-1 text-sm font-bold text-white">“El secreto detrás del crecimiento de los canales regionales en YouTube”</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-brand/20 px-3 py-1 font-mono text-xs font-bold text-brand-200">Score 95</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview 9:16 -->
+        <div class="flex flex-col items-center">
+          <div class="relative flex h-[430px] w-[248px] flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-brand bg-[#070B14] p-4 shadow-[0_20px_60px_-15px_rgba(15,51,255,0.65)]">
+            <div class="flex items-center justify-between font-mono text-[10px] text-ink-300">
+              <span id="clip-badge" class="rounded bg-brand px-2 py-0.5 font-bold text-white">00:24:10 · 9:16</span>
+              <span id="clip-timer" class="text-emerald-400">Listo en 38s</span>
+            </div>
+
+            <!-- Recuadro Tracking Facial -->
+            <div class="relative my-auto flex h-48 flex-col items-center justify-center rounded-2xl border border-spark/45 bg-gradient-to-b from-brand/25 to-[#0B1222] p-3">
+              <span class="absolute top-2 left-2 font-mono text-[9px] font-bold text-spark">[● FACE TRACKING]</span>
+              <div class="flex h-12 items-end gap-1">
+                {[35, 70, 95, 50, 85, 100, 60, 80, 45].map((h, i) => (
+                  <span class="wave-bar w-1.5 rounded-full bg-emerald-400" style={`height:${h}%; animation-delay:${i * 0.1}s`} />
+                ))}
+              </div>
+              <p id="clip-speaker" class="mt-3 font-mono text-[11px] font-bold text-white">ORADOR ACTIVO CENTRADO</p>
+            </div>
+
+            <!-- Subtítulo kinético -->
+            <div class="rounded-xl bg-brand px-3 py-2.5 text-center shadow-lg">
+              <p id="clip-subtitle" class="font-display text-xs leading-snug font-black text-spark uppercase">
+                “LAS PYMES PIERDEN EL 60% DE SUS LEADS POR TENER UNA WEB GENÉRICA”
+              </p>
+            </div>
+
+            <div class="mt-2 flex items-center justify-between font-mono text-[10px] text-ink-400">
+              <span>Shorts · Reels · TikTok</span>
+              <span class="text-white font-bold">MP4 HD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NOTICIAS AUTOMÁTICAS -->
+      <div data-lab-panel="news" class="lab-panel hidden mt-6 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+        <div>
+          <span class="font-mono text-xs font-bold text-emerald-400 uppercase">MOTOR DE REDACCIÓN PARA MEDIOS Y PORTALES</span>
+          <h3 class="mt-2 text-2xl font-black">Elegí una fuente de entrada sin editar:</h3>
+          <p class="mt-2 text-sm text-ink-300">
+            Ingerimos audios al aire, cables o tendencias locales y los convertimos en una nota estructurada con SEO + placa gráfica lista para publicar.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <button
+              type="button"
+              data-news-src="radio"
+              class="news-src-btn flex w-full cursor-pointer flex-col rounded-xl border border-brand bg-brand/15 p-4 text-left transition"
+            >
+              <span class="font-mono text-[11px] font-bold text-spark">FUENTE 01 · AUDIO DE RADIO EN VIVO (02:14 MIN)</span>
+              <span class="mt-1 text-sm font-bold text-white">Móvil en vivo anunciando obras viales y desvíos en el centro</span>
+            </button>
+
+            <button
+              type="button"
+              data-news-src="cable"
+              class="news-src-btn flex w-full cursor-pointer flex-col rounded-xl border border-white/10 bg-white/[0.02] p-4 text-left transition hover:border-white/25"
+            >
+              <span class="font-mono text-[11px] font-bold text-sky-400">FUENTE 02 · CABLE OFICIAL / BOLETÍN RSS</span>
+              <span class="mt-1 text-sm font-bold text-white">Comunicado técnico sobre nuevas fechas del calendario deportivo</span>
+            </button>
+
+            <button
+              type="button"
+              data-news-src="social"
+              class="news-src-btn flex w-full cursor-pointer flex-col rounded-xl border border-white/10 bg-white/[0.02] p-4 text-left transition hover:border-white/25"
+            >
+              <span class="font-mono text-[11px] font-bold text-emerald-400">FUENTE 03 · TENDENCIA + CONTEXTO LOCAL</span>
+              <span class="mt-1 text-sm font-bold text-white">Lanzamiento tecnológico regional y su impacto en comercios</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Preview Editorial -->
+        <div class="rounded-2xl border border-white/15 bg-[#080B13] p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <span id="news-tag" class="skew-tag font-mono text-[11px] font-bold uppercase">ÚLTIMO MOMENTO · CIUDAD</span>
+            <span class="font-mono text-[11px] text-emerald-400">SEO SCORE 96/100 · PLACA GENERADA</span>
+          </div>
+          <h4 id="news-headline" class="mt-4 font-display text-xl font-black text-white sm:text-2xl">
+            Cortes y desvíos en el microcentro: así funcionará el reordenamiento vial desde mañana
+          </h4>
+          <p id="news-bajada" class="mt-2.5 text-sm leading-relaxed text-ink-300">
+            Tras la transmisión en vivo del móvil matinal, el cronograma oficial confirma desvíos por 48 horas en las arterias principales. Conocé las líneas alternativas y horarios.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2" id="news-tags-wrap">
+            <span class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-[11px] text-ink-300">#Tránsito</span>
+            <span class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-[11px] text-ink-300">#Tucumán</span>
+            <span class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-[11px] text-ink-300">#Servicio</span>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-xs">
+            <span class="font-bold text-white">Placa Portada 1080x1350 + 327x256 listas</span>
+            <span class="font-mono font-bold text-spark">AUTO-PUBLISH OK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WEB DE AUTOR VS PLANTILLA IA GENÉRICA -->
+      <div data-lab-panel="web" class="lab-panel hidden mt-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="font-mono text-xs font-bold text-brand-300 uppercase">AUDITORÍA VISUAL COMPARATIVA</span>
+            <h3 class="mt-1 text-2xl font-black">Por qué nunca hacemos webs genéricas de IA</h3>
+          </div>
+          <div class="inline-flex rounded-full border border-white/15 bg-[#080B12] p-1">
+            <button
+              type="button"
+              id="btn-web-generic"
+              class="cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-bold text-ink-400 transition"
+            >
+              Plantilla IA Genérica
+            </button>
+            <button
+              type="button"
+              id="btn-web-author"
+              class="cursor-pointer rounded-full bg-brand px-4 py-2 font-mono text-xs font-bold text-white transition"
+            >
+              Web de Autor Soluweb
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <!-- Mini Viewport Dinámico -->
+          <div id="web-preview-box" class="rounded-2xl border-2 border-brand bg-[#0B1120] p-6 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span id="web-preview-badge" class="skew-tag font-mono text-[10px] font-bold uppercase">DISEÑO DE AUTOR</span>
+              <span id="web-preview-speed" class="font-mono text-xs font-bold text-emerald-400">LCP 0.48s</span>
+            </div>
+            <h4 id="web-preview-h" class="mt-5 font-display text-2xl font-black text-white">
+              Arquitectura editorial hecha para tu marca y tus clientes reales.
+            </h4>
+            <p id="web-preview-p" class="mt-3 text-sm text-ink-300">
+              Jerarquía tipográfica propia, interacciones diseñadas para guiar a la acción, SEO semántico completo y panel CRM integrado.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span id="web-preview-cta" class="rounded-full bg-brand px-4 py-2 text-xs font-bold text-white">CTA Contextual + CRM</span>
+              <span id="web-preview-pill" class="rounded-full border border-spark/40 bg-spark/10 px-3 py-2 font-mono text-[11px] font-bold text-spark">Identidad Única</span>
+            </div>
+          </div>
+
+          <!-- Tabla Comparativa Métrica -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <span class="font-mono text-[10px] text-ink-400 uppercase">VELOCIDAD REAL</span>
+              <p id="cmp-speed" class="mt-1 font-display text-2xl font-black text-emerald-400">0.48 seg</p>
+              <p class="mt-1 text-xs text-ink-400">HTML estático optimizado</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <span class="font-mono text-[10px] text-ink-400 uppercase">IDENTIDAD VISUAL</span>
+              <p id="cmp-id" class="mt-1 font-display text-2xl font-black text-white">100% Propia</p>
+              <p class="mt-1 text-xs text-ink-400">Cero layouts repetidos</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <span class="font-mono text-[10px] text-ink-400 uppercase">SEO + BUSCADORES IA</span>
+              <p id="cmp-seo" class="mt-1 font-display text-2xl font-black text-spark">@graph + llms</p>
+              <p class="mt-1 text-xs text-ink-400">Schema completo y clean URLs</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <span class="font-mono text-[10px] text-ink-400 uppercase">GESTIÓN DE LEADS</span>
+              <p id="cmp-crm" class="mt-1 font-display text-2xl font-black text-brand-300">CRM propio</p>
+              <p class="mt-1 text-xs text-ink-400">Kanban + CMS en tu dominio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CAPTURA & CRM EN VIVO -->
+      <div data-lab-panel="crm" class="lab-panel hidden mt-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="font-mono text-xs font-bold text-spark uppercase">FLUJO REAL DE UN LEAD EN TU WEB</span>
+            <h3 class="mt-1 text-2xl font-black">De consulta anónima a oportunidad calificada en tu CRM</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-sim-lead" class="btn-primary cursor-pointer !py-2.5 !text-xs">
+              + Simular nuevo lead entrando
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-brand/40 bg-[#080B12] p-4">
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-brand-300">
+              <span>1. NUEVO EN WEB</span>
+              <span id="sim-count-1">1</span>
+            </div>
+            <div id="sim-col-1" class="mt-3 space-y-2.5">
+              <div class="rounded-xl border border-white/10 bg-[#12192A] p-3">
+                <p class="text-sm font-bold text-white">Canal Stream Norte</p>
+                <p class="mt-0.5 text-xs text-ink-400">Clipeador IA 9:16 + Web</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-purple-500/35 bg-[#080B12] p-4">
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-purple-300">
+              <span>2. CALIFICADO POR IA</span>
+              <span id="sim-count-2">1</span>
+            </div>
+            <div id="sim-col-2" class="mt-3 space-y-2.5">
+              <div class="rounded-xl border border-white/10 bg-[#12192A] p-3">
+                <p class="text-sm font-bold text-white">Diario Digital Sur</p>
+                <p class="mt-0.5 text-xs text-spark">Score 94 · Noticias Auto + Placas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-500/35 bg-[#080B12] p-4">
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-emerald-400">
+              <span>3. WHATSAPP 1 CLIC &amp; CIERRE</span>
+              <span id="sim-count-3">1</span>
+            </div>
+            <div id="sim-col-3" class="mt-3 space-y-2.5">
+              <div class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3">
+                <p class="text-sm font-bold text-white">Estudio Horizonte</p>
+                <p class="mt-0.5 text-xs text-emerald-300">Web de Autor + Panel CRM OK</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ecosistemas & Arquitecturas Reales -->
+    <div id="proyectos" class="mt-20">
+      <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="eyebrow">Arquitecturas implementables</span>
+          <h3 class="mt-3 text-2xl font-black sm:text-3xl">Ecosistemas diseñados por Soluweb</h3>
+        </div>
+      </div>
+
+      <div id="cms-portfolio-grid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          PORTFOLIO_CASES.filter((c) => c.visible).map((c, idx) => (
+            <article class="studio-card reveal group flex flex-col justify-between p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/60">
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-mono text-[11px] font-bold tracking-wider text-brand-300 uppercase">{c.tag}</span>
+                  <span class="font-mono text-xs text-ink-400">0{idx + 1}</span>
+                </div>
+                <h4 class="mt-3 font-display text-lg font-extrabold text-white">{c.title}</h4>
+                <p class="mt-1 text-xs font-semibold text-ink-400">{c.vertical}</p>
+                <p class="mt-3 text-sm leading-relaxed text-ink-300">{c.summary}</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="rounded-full border border-spark/35 bg-spark/10 px-3 py-1 font-mono text-[11px] font-bold text-spark">
+                  {c.metric}
+                </span>
+                {c.url && (
+                  <a href={c.url} class="text-xs font-bold text-white transition hover:text-brand-300">
+                    Ver →
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Tabs
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.lab-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.lab-panel');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-lab-tab');
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('bg-brand', active);
+        b.classList.toggle('border-brand', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-white/[0.03]', !active);
+        b.classList.toggle('border-white/10', !active);
+        b.classList.toggle('text-ink-300', !active);
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.getAttribute('data-lab-panel') !== target);
+      });
+    });
+  });
+
+  // Tab 1: Clipper Moments
+  const clipperData: Record<string, { badge: string; timer: string; speaker: string; sub: string }> = {
+    debate: {
+      badge: '00:24:10 · 9:16',
+      timer: 'Listo en 38s',
+      speaker: 'ORADOR ACTIVO CENTRADO',
+      sub: '“LAS PYMES PIERDEN EL 60% DE SUS LEADS POR TENER UNA WEB GENÉRICA”',
+    },
+    viral: {
+      badge: '01:12:45 · PICO 98',
+      timer: 'Listo en 29s',
+      speaker: 'REENCUADRE DOBLE + ZOOM',
+      sub: '“EL CLIPEADOR CORTA Y SUBTITULA ESTE VIVO ANTES DE QUE TERMINE EL STREAM”',
+    },
+    entrevista: {
+      badge: '01:54:02 · SHORTS',
+      timer: 'Listo en 41s',
+      speaker: 'TRACKING INVITADO IA',
+      sub: '“EL SECRETO PARA CRECER EN YOUTUBE ES PUBLICAR 10 CLIPS DE VALOR POR DÍA”',
+    },
+  };
+  document.querySelectorAll<HTMLButtonElement>('.clipper-moment').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-moment') || 'debate';
+      document.querySelectorAll<HTMLButtonElement>('.clipper-moment').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-brand', active);
+        b.classList.toggle('bg-brand/15', active);
+        b.classList.toggle('border-white/10', !active);
+        b.classList.toggle('bg-white/[0.02]', !active);
+      });
+      const d = clipperData[key];
+      if (!d) return;
+      const badge = document.getElementById('clip-badge');
+      const timer = document.getElementById('clip-timer');
+      const speaker = document.getElementById('clip-speaker');
+      const sub = document.getElementById('clip-subtitle');
+      if (badge) badge.textContent = d.badge;
+      if (timer) timer.textContent = d.timer;
+      if (speaker) speaker.textContent = d.speaker;
+      if (sub) sub.textContent = d.sub;
+    });
+  });
+
+  // Tab 2: News Engine
+  const newsData: Record<string, { tag: string; headline: string; bajada: string; tags: string[] }> = {
+    radio: {
+      tag: 'ÚLTIMO MOMENTO · CIUDAD',
+      headline: 'Cortes y desvíos en el microcentro: así funcionará el reordenamiento vial desde mañana',
+      bajada:
+        'Tras la transmisión en vivo del móvil matinal, el cronograma oficial confirma desvíos por 48 horas en las arterias principales. Conocé las líneas alternativas y horarios.',
+      tags: ['#Tránsito', '#Tucumán', '#Servicio'],
+    },
+    cable: {
+      tag: 'DEPORTES · PROGRAMACIÓN',
+      headline: 'Confirman días, horarios y árbitros para una nueva fecha del torneo regional',
+      bajada:
+        'El organismo oficial publicó la grilla completa con dos encuentros televisados en horario central y apertura de acreditaciones digitales para prensa.',
+      tags: ['#Deportes', '#Fixture', '#EnVivo'],
+    },
+    social: {
+      tag: 'TECNOLOGÍA & NEGOCIOS',
+      headline: 'Cómo los medios locales multiplican su audiencia combinando streaming e IA editorial',
+      bajada:
+        'Redacciones independientes adoptan flujos automáticos de recorte vertical y publicación asistida para cubrir toda la jornada sin ampliar costos operativos.',
+      tags: ['#MediaTech', '#Streaming', '#IA'],
+    },
+  };
+  document.querySelectorAll<HTMLButtonElement>('.news-src-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-news-src') || 'radio';
+      document.querySelectorAll<HTMLButtonElement>('.news-src-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-brand', active);
+        b.classList.toggle('bg-brand/15', active);
+        b.classList.toggle('border-white/10', !active);
+        b.classList.toggle('bg-white/[0.02]', !active);
+      });
+      const d = newsData[key];
+      if (!d) return;
+      const t = document.getElementById('news-tag');
+      const h = document.getElementById('news-headline');
+      const b = document.getElementById('news-bajada');
+      const wrap = document.getElementById('news-tags-wrap');
+      if (t) t.textContent = d.tag;
+      if (h) h.textContent = d.headline;
+      if (b) b.textContent = d.bajada;
+      if (wrap) {
+        wrap.innerHTML = d.tags
+          .map((tg) => `<span class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-[11px] text-ink-300">${tg}</span>`)
+          .join('');
+      }
+    });
+  });
+
+  // Tab 3: Web de Autor vs Plantilla Genérica
+  const btnGen = document.getElementById('btn-web-generic');
+  const btnAuth = document.getElementById('btn-web-author');
+  const setWebMode = (author: boolean) => {
+    const box = document.getElementById('web-preview-box');
+    const badge = document.getElementById('web-preview-badge');
+    const speed = document.getElementById('web-preview-speed');
+    const h = document.getElementById('web-preview-h');
+    const p = document.getElementById('web-preview-p');
+    const cta = document.getElementById('web-preview-cta');
+    const pill = document.getElementById('web-preview-pill');
+
+    const cSpeed = document.getElementById('cmp-speed');
+    const cId = document.getElementById('cmp-id');
+    const cSeo = document.getElementById('cmp-seo');
+    const cCrm = document.getElementById('cmp-crm');
+
+    btnAuth?.classList.toggle('bg-brand', author);
+    btnAuth?.classList.toggle('text-white', author);
+    btnAuth?.classList.toggle('text-ink-400', !author);
+    btnGen?.classList.toggle('bg-red-500/20', !author);
+    btnGen?.classList.toggle('text-red-300', !author);
+    btnGen?.classList.toggle('text-ink-400', author);
+
+    if (author) {
+      box?.classList.add('border-brand', 'bg-[#0B1120]');
+      box?.classList.remove('border-white/15', 'bg-zinc-900');
+      if (badge) badge.textContent = 'DISEÑO DE AUTOR';
+      if (speed) {
+        speed.textContent = 'LCP 0.48s';
+        speed.className = 'font-mono text-xs font-bold text-emerald-400';
+      }
+      if (h) h.textContent = 'Arquitectura editorial hecha para tu marca y tus clientes reales.';
+      if (p) p.textContent = 'Jerarquía tipográfica propia, interacciones diseñadas para guiar a la acción, SEO semántico completo y panel CRM integrado.';
+      if (cta) cta.textContent = 'CTA Contextual + CRM';
+      if (pill) pill.textContent = 'Identidad Única';
+      if (cSpeed) { cSpeed.textContent = '0.48 seg'; cSpeed.className = 'mt-1 font-display text-2xl font-black text-emerald-400'; }
+      if (cId) { cId.textContent = '100% Propia'; cId.className = 'mt-1 font-display text-2xl font-black text-white'; }
+      if (cSeo) { cSeo.textContent = '@graph + llms'; cSeo.className = 'mt-1 font-display text-2xl font-black text-spark'; }
+      if (cCrm) { cCrm.textContent = 'CRM propio'; cCrm.className = 'mt-1 font-display text-2xl font-black text-brand-300'; }
+    } else {
+      box?.classList.remove('border-brand', 'bg-[#0B1120]');
+      box?.classList.add('border-white/15', 'bg-zinc-900');
+      if (badge) badge.textContent = 'PLANTILLA CLONADA';
+      if (speed) {
+        speed.textContent = 'LCP 3.8s';
+        speed.className = 'font-mono text-xs font-bold text-red-400';
+      }
+      if (h) h.textContent = '“Innovamos tu futuro digital con soluciones integrales de vanguardia”';
+      if (p) p.textContent = 'El mismo gradiente violeta genérico, textos vacíos escritos sin contexto, 14 scripts pesados sin optimizar y un formulario que no avisa a nadie.';
+      if (cta) cta.textContent = 'Enviar (sin seguimiento)';
+      if (pill) pill.textContent = 'Igual a 10.000 sitios';
+      if (cSpeed) { cSpeed.textContent = '3.80 seg'; cSpeed.className = 'mt-1 font-display text-2xl font-black text-red-400'; }
+      if (cId) { cId.textContent = 'Genérica'; cId.className = 'mt-1 font-display text-2xl font-black text-red-300'; }
+      if (cSeo) { cSeo.textContent = 'Meta vacío'; cSeo.className = 'mt-1 font-display text-2xl font-black text-ink-400'; }
+      if (cCrm) { cCrm.textContent = 'Mail suelto'; cCrm.className = 'mt-1 font-display text-2xl font-black text-ink-400'; }
+    }
+  };
+  btnGen?.addEventListener('click', () => setWebMode(false));
+  btnAuth?.addEventListener('click', () => setWebMode(true));
+
+  // Tab 4: Lead Kanban Simulation
+  const sampleSimLeads = [
+    { name: 'Radio Frecuencia 99', detail: 'Clipeador + Noticias Auto', score: 'Score 96 · Alta' },
+    { name: 'Estudio Nova Design', detail: 'Web de Autor + Panel CMS', score: 'Score 91 · Alta' },
+    { name: 'Festival Norte Live', detail: 'Plataforma + Agente IA', score: 'Score 89 · Media' },
+  ];
+  let simIdx = 0;
+  document.getElementById('btn-sim-lead')?.addEventListener('click', () => {
+    const item = sampleSimLeads[simIdx % sampleSimLeads.length];
+    simIdx++;
+    const col1 = document.getElementById('sim-col-1');
+    const col2 = document.getElementById('sim-col-2');
+    const c1 = document.getElementById('sim-count-1');
+    const c2 = document.getElementById('sim-count-2');
+    if (!col1 || !col2) return;
+
+    const card = document.createElement('div');
+    card.className = 'rounded-xl border border-brand bg-brand/15 p-3 transition-all duration-300';
+    card.innerHTML = `<p class="text-sm font-bold text-white">${item.name}</p><p class="mt-0.5 text-xs text-ink-200">${item.detail}</p>`;
+    col1.prepend(card);
+    if (c1) c1.textContent = String(col1.children.length);
+
+    setTimeout(() => {
+      card.remove();
+      if (c1) c1.textContent = String(col1.children.length);
+      const qualified = document.createElement('div');
+      qualified.className = 'rounded-xl border border-spark/40 bg-spark/10 p-3';
+      qualified.innerHTML = `<p class="text-sm font-bold text-white">${item.name}</p><p class="mt-0.5 text-xs text-spark">${item.score} · Listo en tu CRM</p>`;
+      col2.prepend(qualified);
+      if (c2) c2.textContent = String(col2.children.length);
+    }, 950);
+  });
+</script>

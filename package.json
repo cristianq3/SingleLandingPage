@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "social": "node scripts/build-social-media.mjs",
     "banners": "node scripts/build-news-banners.mjs",
-    "brand": "node scripts/build-brand.mjs && node scripts/build-og.mjs"
+    "brand": "node scripts/build-brand.mjs && node scripts/build-og.mjs",
+    "demos": "node scripts/build-web-demos.mjs",
+    "broll": "node scripts/build-broll.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -17,9 +19,11 @@
     "@fontsource-variable/montserrat": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.2",
+    "firebase": "^13.5.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
     "opentype.js": "^2.0.0",
     "sharp": "^0.35.5"
   }

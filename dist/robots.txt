@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /marca
+Disallow: /panel
 
 Sitemap: https://soluweb.com.ar/sitemap-index.xml

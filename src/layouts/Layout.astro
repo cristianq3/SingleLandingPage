@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../data/site';
+import { SITE, SERVICES } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -8,24 +8,92 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  hideChrome?: boolean;
 }
-const { title = SITE.title, description = SITE.description, noindex = false } = Astro.props;
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  noindex = false,
+  hideChrome = false,
+} = Astro.props;
+
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL('/og-image.png', SITE.url).href;
+const sameAs = Object.values(SITE.social).filter((u) => Boolean(u && u.trim()));
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: SITE.name,
-  url: SITE.url,
-  logo: new URL('/brand/icon-dark.png', SITE.url).href,
-  image: ogImage,
-  description: SITE.description,
-  email: SITE.email,
-  telephone: `+${SITE.whatsapp}`,
-  areaServed: ['AR', 'LATAM'],
-  address: { '@type': 'PostalAddress', addressLocality: 'San Miguel de Tucumán', addressRegion: 'Tucumán', addressCountry: 'AR' },
-  knowsAbout: ['Inteligencia artificial', 'Automatización de procesos', 'CRM', 'Sistemas de gestión', 'ERP', 'Integraciones API', 'Desarrollo web'],
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL('/brand/icon-dark.png', SITE.url).href,
+      },
+      image: ogImage,
+      description: SITE.description,
+      email: SITE.email,
+      telephone: `+${SITE.whatsapp}`,
+      areaServed: ['AR', 'LATAM'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'San Miguel de Tucumán',
+        addressRegion: 'Tucumán',
+        addressCountry: 'AR',
+      },
+      ...(sameAs.length ? { sameAs } : {}),
+      knowsAbout: [
+        'Diseño web personalizado',
+        'Desarrollo web de autor',
+        'Inteligencia artificial aplicada',
+        'Clipeadores automáticos IA para streamers y radios',
+        'Noticias automáticas para medios digitales',
+        'Paneles CRM integrados',
+        'Automatización n8n e integraciones API',
+        'UX/UI y Motion Graphics',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios de Diseño Web, IA y Media Tech',
+        itemListElement: SERVICES.map((s, idx) => ({
+          '@type': 'Offer',
+          position: idx + 1,
+          itemOffered: {
+            '@type': 'Service',
+            name: s.title,
+            description: s.description,
+            url: `${SITE.url}/#servicios`,
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: 'es-AR',
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: { '@id': `${SITE.url}/#organization` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+      },
+    },
+  ],
 };
 ---
 
@@ -36,8 +104,17 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Soluweb Studio" />
+    <meta name="geo.region" content="AR-T" />
+    <meta name="geo.placename" content="San Miguel de Tucumán, Argentina" />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      )
+    }
     <meta name="theme-color" content="#0C0C0C" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -52,38 +129,51 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Soluweb: Diseño Web de Autor, Soluciones IA, Media & Streamers y CRM integrado" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Soluweb: Diseño Web de Autor, Soluciones IA, Media & Streamers y CRM integrado" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-screen overflow-x-hidden">
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
-      Saltar al contenido
-    </a>
-    <Header />
+    {
+      !hideChrome && (
+        <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+          Saltar al contenido
+        </a>
+      )
+    }
+    {!hideChrome && <Header />}
     <main id="contenido">
       <slot />
     </main>
-    <Footer />
+    {!hideChrome && <Footer />}
 
-    <script>
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    </script>
+    {
+      !hideChrome && (
+        <script>
+          import { initLiveCMS } from '../lib/live-cms';
+          initLiveCMS();
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  e.target.classList.add('is-visible');
+                  io.unobserve(e.target);
+                }
+              }
+            },
+            { threshold: 0.08 }
+          );
+          document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+        </script>
+      )
+    }
   </body>
 </html>

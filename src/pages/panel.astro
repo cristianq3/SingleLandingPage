@@ -1,0 +1,654 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SERVICES } from '../data/site';
+---
+
+<Layout title="Panel CRM & Control Web | Soluweb" description="Panel privado de gestión de leads CRM y administración de contenidos de Soluweb." noindex={true} hideChrome={true}>
+  <div id="panel-root" class="min-h-screen bg-[#07090F] text-ink-200">
+    <!-- ==================== PANTALLA DE ACCESO ==================== -->
+    <section id="panel-auth-view" class="flex min-h-screen items-center justify-center px-5 py-12">
+      <div class="studio-card w-full max-w-md p-8 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <img src="/brand/logo-dark-bg.svg" alt="Soluweb" width="140" height="42" class="h-8 w-auto" />
+          <span class="rounded-full border border-brand/40 bg-brand/15 px-3 py-1 font-mono text-[10px] font-bold text-brand-200">
+            CRM &amp; WEB OS
+          </span>
+        </div>
+
+        <h1 class="mt-6 text-2xl font-black text-white">Centro de Control Soluweb</h1>
+        <p class="mt-2 text-sm text-ink-300">
+          Gestioná todos tus leads en tiempo real, editá textos/servicios de la web y dispará respuestas por WhatsApp desde un solo lugar.
+        </p>
+
+        <!-- Banner de error o ayuda Firebase -->
+        <div id="auth-alert" class="mt-5 hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+          <p id="auth-alert-text" class="leading-relaxed"></p>
+          <a
+            id="auth-console-link"
+            href="https://console.firebase.google.com/project/soluweb-la/authentication/providers"
+            target="_blank"
+            rel="noopener"
+            class="mt-2 hidden inline-flex items-center gap-1 font-mono font-bold text-spark underline"
+          >
+            Habilitar Google Sign-In en Firebase Console ↗
+          </a>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <button
+            type="button"
+            id="btn-google-login"
+            class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm font-extrabold text-ink transition hover:bg-ink-200"
+          >
+            <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            Ingresar con Google (Firebase Cloud)
+          </button>
+
+          <details class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5 text-xs">
+            <summary class="cursor-pointer font-semibold text-ink-300 hover:text-white">O ingresar con Email y Contraseña</summary>
+            <form id="email-login-form" class="mt-3 space-y-2.5">
+              <input
+                type="email"
+                id="login-email"
+                placeholder="soluweb@gmail.com"
+                class="w-full rounded-lg border border-white/10 bg-ink px-3 py-2 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+              />
+              <input
+                type="password"
+                id="login-pass"
+                placeholder="Contraseña"
+                class="w-full rounded-lg border border-white/10 bg-ink px-3 py-2 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+              />
+              <button type="submit" class="btn-primary w-full cursor-pointer !py-2 !text-xs">Entrar con Email</button>
+            </form>
+          </details>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-ink-400">
+          <a href="/" class="hover:text-white">← Volver al sitio público</a>
+          <span class="font-mono">soluweb.com.ar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL PRINCIPAL ==================== -->
+    <div id="panel-app-view" class="hidden min-h-screen flex-col">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0A0D16]/95 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+          <div class="flex items-center gap-4">
+            <a href="/" title="Ver sitio web público" class="shrink-0">
+              <img src="/brand/logo-dark-bg.svg" alt="Soluweb" width="130" height="38" class="h-7 w-auto" />
+            </a>
+            <span class="hidden rounded-md border border-brand/40 bg-brand/15 px-2.5 py-1 font-mono text-[10px] font-bold text-brand-200 sm:inline-block">
+              CRM &amp; WEB OS
+            </span>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] font-bold text-amber-300">
+              <span class="size-2 rounded-full bg-amber-400"></span>
+              Modo Local
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btn-sync-cloud"
+              class="hidden cursor-pointer rounded-full border border-spark/40 bg-spark/10 px-3 py-1.5 font-mono text-xs font-bold text-spark transition hover:bg-spark/20"
+            >
+              ↑ Sincronizar a Cloud (<span id="pending-sync-count">0</span>)
+            </button>
+            <a href="/" target="_blank" rel="noopener" class="btn-ghost !px-3.5 !py-2 font-mono !text-xs">
+              Ir a la Web ↗
+            </a>
+            <button type="button" id="btn-new-lead" class="btn-primary cursor-pointer !px-4 !py-2 !text-xs">
+              + Nuevo Lead
+            </button>
+            <button type="button" id="btn-logout" class="cursor-pointer rounded-full border border-white/10 px-3.5 py-2 font-mono text-xs text-ink-300 hover:border-red-400/50 hover:text-red-300">
+              Salir
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="mx-auto flex max-w-[1600px] gap-1 overflow-x-auto px-4 pb-2 lg:px-6" aria-label="Secciones del panel">
+          <button type="button" data-panel-tab="resumen" class="panel-nav-btn cursor-pointer rounded-lg bg-brand px-4 py-2 font-display text-xs font-extrabold text-white transition">
+            Resumen
+          </button>
+          <button type="button" data-panel-tab="crm" class="panel-nav-btn cursor-pointer rounded-lg px-4 py-2 font-display text-xs font-extrabold text-ink-300 transition hover:bg-white/5 hover:text-white">
+            CRM Leads
+          </button>
+          <button type="button" data-panel-tab="cms" class="panel-nav-btn cursor-pointer rounded-lg px-4 py-2 font-display text-xs font-extrabold text-ink-300 transition hover:bg-white/5 hover:text-white">
+            Manejo de la Web
+          </button>
+          <button type="button" data-panel-tab="config" class="panel-nav-btn cursor-pointer rounded-lg px-4 py-2 font-display text-xs font-extrabold text-ink-300 transition hover:bg-white/5 hover:text-white">
+            Automatizaciones &amp; Config
+          </button>
+        </nav>
+      </header>
+
+      <!-- Toast Feedback -->
+      <div id="panel-toast" class="pointer-events-none fixed right-5 bottom-5 z-50 hidden rounded-xl border border-emerald-400/40 bg-[#0D1A18] px-4 py-3 text-sm font-semibold text-emerald-300 shadow-2xl"></div>
+
+      <main class="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 lg:px-6">
+        <!-- ================= VISTA 1: RESUMEN ================= -->
+        <section id="view-resumen" class="panel-view space-y-6">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="studio-card p-5">
+              <p class="font-mono text-[11px] font-bold text-ink-400 uppercase">Total Leads</p>
+              <p id="kpi-total" class="mt-2 font-display text-3xl font-black text-white">0</p>
+              <p class="mt-1 text-xs text-ink-400">En base activa</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="font-mono text-[11px] font-bold text-brand-300 uppercase">Nuevos sin contactar</p>
+              <p id="kpi-new" class="mt-2 font-display text-3xl font-black text-brand-300">0</p>
+              <p class="mt-1 text-xs text-ink-400">Prioridad de respuesta</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="font-mono text-[11px] font-bold text-spark uppercase">Pipeline Activo (USD)</p>
+              <p id="kpi-pipeline-usd" class="mt-2 font-display text-3xl font-black text-spark">$0</p>
+              <p id="kpi-pipeline-ars" class="mt-1 font-mono text-xs text-ink-400">+ $0 ARS</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="font-mono text-[11px] font-bold text-emerald-400 uppercase">Cerrados Ganados</p>
+              <p id="kpi-won" class="mt-2 font-display text-3xl font-black text-emerald-400">0</p>
+              <p id="kpi-won-val" class="mt-1 font-mono text-xs text-ink-400">$0 USD</p>
+            </div>
+            <div class="studio-card p-5">
+              <p class="font-mono text-[11px] font-bold text-sky-400 uppercase">Clics &amp; Eventos Web</p>
+              <p id="kpi-events" class="mt-2 font-display text-3xl font-black text-sky-400">0</p>
+              <p class="mt-1 text-xs text-ink-400">Interacciones captadas</p>
+            </div>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-12">
+            <!-- Distribución por etapa -->
+            <div class="studio-card p-6 lg:col-span-7">
+              <h2 class="text-lg font-extrabold text-white">Embudo por Etapa &amp; Vertical</h2>
+              <div id="resumen-stages-bars" class="mt-5 space-y-3"></div>
+
+              <h3 class="mt-7 font-mono text-xs font-bold text-ink-400 uppercase">Por Vertical de Negocio</h3>
+              <div id="resumen-verticals" class="mt-3 grid gap-2.5 sm:grid-cols-3"></div>
+            </div>
+
+            <!-- Acciones Prioritarias Hoy -->
+            <div class="studio-card p-6 lg:col-span-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-white">Acciones Prioritarias Hoy</h2>
+                <span class="font-mono text-xs text-spark">Seguimiento</span>
+              </div>
+              <div id="resumen-priority-list" class="mt-4 space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 2: CRM LEADS ================= -->
+        <section id="view-crm" class="panel-view hidden space-y-5">
+          <!-- Toolbar -->
+          <div class="studio-card flex flex-wrap items-center justify-between gap-3 p-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex rounded-lg border border-white/10 bg-[#07090F] p-1">
+                <button type="button" id="crm-mode-kanban" class="cursor-pointer rounded-md bg-brand px-3 py-1.5 font-mono text-xs font-bold text-white">
+                  Kanban
+                </button>
+                <button type="button" id="crm-mode-table" class="cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs font-bold text-ink-400 hover:text-white">
+                  Tabla
+                </button>
+              </div>
+              <input
+                type="search"
+                id="crm-search"
+                placeholder="Buscar nombre, empresa, WhatsApp..."
+                class="w-60 rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-xs text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+              />
+              <select id="crm-filter-vertical" class="rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-xs text-white focus:border-brand focus:outline-none">
+                <option value="">Todas las verticales</option>
+                <option value="medios-streamers">Medios, Radios &amp; Streamers</option>
+                <option value="web-autor">Diseño Web de Autor</option>
+                <option value="ia-automatizacion">Soluciones IA &amp; Flujos</option>
+                <option value="crm-sistemas">Panel CRM / Plataforma</option>
+                <option value="ecommerce-eventos">E-Commerce / Eventos</option>
+              </select>
+              <select id="crm-filter-priority" class="rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-xs text-white focus:border-brand focus:outline-none">
+                <option value="">Todas las prioridades</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-clear-demos" class="hidden cursor-pointer rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 font-mono text-xs font-bold text-amber-300 hover:bg-amber-500/20">
+                Limpiar demos
+              </button>
+              <button type="button" id="btn-export-csv" class="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs font-semibold text-ink-200 hover:text-white">
+                CSV
+              </button>
+              <button type="button" id="btn-export-json" class="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs font-semibold text-ink-200 hover:text-white">
+                Export JSON
+              </button>
+              <label class="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs font-semibold text-ink-200 hover:text-white">
+                Import JSON
+                <input type="file" id="input-import-json" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Kanban Board -->
+          <div id="crm-kanban-wrap" class="kanban-scroll flex gap-4 overflow-x-auto pb-4"></div>
+
+          <!-- Table View -->
+          <div id="crm-table-wrap" class="studio-card hidden overflow-x-auto">
+            <table class="w-full min-w-[900px] text-left text-xs">
+              <thead class="border-b border-white/10 font-mono text-[11px] text-ink-400 uppercase">
+                <tr>
+                  <th class="p-4">Lead / Empresa</th>
+                  <th class="p-4">Vertical</th>
+                  <th class="p-4">Etapa</th>
+                  <th class="p-4">Prioridad</th>
+                  <th class="p-4">Valor</th>
+                  <th class="p-4">WhatsApp</th>
+                  <th class="p-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="crm-table-body" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 3: MANEJO DE LA WEB (CMS) ================= -->
+        <section id="view-cms" class="panel-view hidden space-y-6 pb-24">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <!-- Barra de Anuncio -->
+            <div class="studio-card p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-white">Barra de Anuncio Superior</h2>
+                <label class="flex items-center gap-2 text-xs font-bold text-spark cursor-pointer">
+                  <input type="checkbox" id="cms-ann-enabled" class="accent-brand" />
+                  Activa en la web
+                </label>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block text-xs">
+                  <span class="text-ink-400">Etiqueta</span>
+                  <input id="cms-ann-tag" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Texto CTA</span>
+                  <input id="cms-ann-cta" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+              </div>
+              <label class="block text-xs">
+                <span class="text-ink-400">Mensaje principal</span>
+                <input id="cms-ann-text" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Enlace destino (ej: /#laboratorio)</span>
+                <input id="cms-ann-href" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+            </div>
+
+            <!-- Contacto y Redes -->
+            <div class="studio-card p-6 space-y-4">
+              <h2 class="text-lg font-extrabold text-white">Contacto &amp; Redes Sociales</h2>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block text-xs">
+                  <span class="text-ink-400">WhatsApp (solo dígitos con código país)</span>
+                  <input id="cms-contact-wa" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">WhatsApp Visible</span>
+                  <input id="cms-contact-wadisp" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Email del Estudio</span>
+                  <input id="cms-contact-email" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Ubicación</span>
+                  <input id="cms-contact-loc" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Instagram URL</span>
+                  <input id="cms-social-ig" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">YouTube URL</span>
+                  <input id="cms-social-yt" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">LinkedIn URL</span>
+                  <input id="cms-social-li" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">TikTok URL</span>
+                  <input id="cms-social-tt" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Hero & SEO -->
+            <div class="studio-card p-6 space-y-4 lg:col-span-2">
+              <h2 class="text-lg font-extrabold text-white">Portada (Hero) &amp; SEO Global</h2>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="block text-xs">
+                  <span class="text-ink-400">Titular Línea 1</span>
+                  <input id="cms-hero-l1" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Palabra Destacada (Paralelogramo Azul)</span>
+                  <input id="cms-hero-hl" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-spark" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Titular Línea 3</span>
+                  <input id="cms-hero-l2" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="block text-xs">
+                  <span class="text-ink-400">Badge Superior Hero</span>
+                  <input id="cms-hero-badge" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Botón Primario Hero</span>
+                  <input id="cms-hero-cta1" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Botón Secundario Hero</span>
+                  <input id="cms-hero-cta2" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+              </div>
+              <label class="block text-xs">
+                <span class="text-ink-400">Subtítulo Hero</span>
+                <textarea id="cms-hero-sub" rows="2" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white"></textarea>
+              </label>
+              <div class="grid gap-3 sm:grid-cols-2 border-t border-white/10 pt-4">
+                <label class="block text-xs">
+                  <span class="text-ink-400">Título SEO (&lt;title&gt;)</span>
+                  <input id="cms-seo-title" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+                <label class="block text-xs">
+                  <span class="text-ink-400">Meta Description SEO</span>
+                  <input id="cms-seo-desc" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Servicios -->
+            <div class="studio-card p-6 space-y-4 lg:col-span-2">
+              <h2 class="text-lg font-extrabold text-white">Servicios Publicados (#servicios)</h2>
+              <div id="cms-services-editor" class="grid gap-4 md:grid-cols-2"></div>
+            </div>
+
+            <!-- Proyectos / Casos -->
+            <div class="studio-card p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-white">Ecosistemas &amp; Proyectos (#proyectos)</h2>
+                <button type="button" id="btn-cms-add-case" class="cursor-pointer rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">
+                  + Agregar Proyecto
+                </button>
+              </div>
+              <div id="cms-cases-editor" class="space-y-3"></div>
+            </div>
+
+            <!-- FAQs -->
+            <div class="studio-card p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-white">Preguntas Frecuentes (#faq)</h2>
+                <button type="button" id="btn-cms-add-faq" class="cursor-pointer rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">
+                  + Agregar FAQ
+                </button>
+              </div>
+              <div id="cms-faqs-editor" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Sticky Action Footer -->
+          <div class="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-[#0A0D16]/95 px-4 py-3 backdrop-blur-xl">
+            <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-cms-export" class="cursor-pointer rounded-lg border border-white/15 px-3 py-2 font-mono text-xs text-ink-200 hover:text-white">
+                  Exportar Config JSON
+                </button>
+                <button type="button" id="btn-cms-reset" class="cursor-pointer rounded-lg border border-red-500/30 px-3 py-2 font-mono text-xs text-red-300 hover:bg-red-500/10">
+                  Restaurar Originales
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="/" target="_blank" rel="noopener" class="btn-ghost !py-2 !text-xs">Vista Previa (/) ↗</a>
+                <button type="button" id="btn-cms-save" class="btn-primary cursor-pointer !py-2.5 !text-xs">
+                  Guardar y Publicar en la Web
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 4: AUTOMATIZACIONES & CONFIG ================= -->
+        <section id="view-config" class="panel-view hidden space-y-6">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <!-- Webhook Saliente n8n / Make -->
+            <div class="studio-card p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-white">Webhook Saliente (n8n · Make · Telegram)</h2>
+                <label class="flex items-center gap-2 text-xs font-bold text-emerald-400 cursor-pointer">
+                  <input type="checkbox" id="cfg-webhook-enabled" class="accent-brand" />
+                  Activo
+                </label>
+              </div>
+              <p class="text-xs text-ink-300">
+                Cada vez que un visitante completa el formulario de la web, enviamos este payload JSON automáticamente a tu flujo de n8n para notificar por WhatsApp o Telegram.
+              </p>
+              <label class="block text-xs">
+                <span class="text-ink-400">Webhook URL (POST JSON)</span>
+                <input id="cfg-webhook-url" placeholder="https://tu-n8n.com/webhook/soluweb-leads" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-save-config" class="btn-primary cursor-pointer !py-2 !text-xs">Guardar Configuración</button>
+                <button type="button" id="btn-test-webhook" class="btn-ghost cursor-pointer !py-2 font-mono !text-xs">Probar Webhook ahora</button>
+              </div>
+
+              <div class="rounded-xl border border-white/10 bg-[#07090F] p-3">
+                <p class="font-mono text-[10px] text-ink-400 uppercase">Payload de ejemplo:</p>
+                <pre class="mt-1.5 overflow-x-auto font-mono text-[11px] text-emerald-300">{`{
+  "event": "lead.created",
+  "lead": {
+    "ticketCode": "SW-4821",
+    "nombre": "Cristian Studio",
+    "vertical": "medios-streamers",
+    "servicios": ["Clipeadores y Noticias Automáticas con IA"]
+  }
+}`}</pre>
+              </div>
+            </div>
+
+            <!-- Sync Cloud -->
+            <div class="studio-card p-6 space-y-5">
+              <h2 class="text-lg font-extrabold text-white">Firebase Cloud &amp; Seguridad</h2>
+              <div class="rounded-xl border border-brand/35 bg-brand/10 p-4 text-xs space-y-2">
+                <p class="font-bold text-white">Estado Firebase Project: <span class="font-mono text-spark">soluweb-la</span></p>
+                <p class="text-ink-300">
+                  Base de datos Cloud Firestore y reglas de seguridad ya desplegadas. Si aún no activaste Google Sign-In en Authentication, habilitalo con 1 clic en Firebase Console para sincronizar leads y CMS desde cualquier dispositivo.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="btn-force-sync" class="btn-primary cursor-pointer !py-2 !text-xs">
+                    Sincronizar datos locales a Firestore
+                  </button>
+                  <a
+                    href="https://console.firebase.google.com/project/soluweb-la/authentication/providers"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-ghost !py-2 font-mono !text-xs"
+                  >
+                    Firebase Auth Console ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editor de Plantillas WhatsApp -->
+            <div class="studio-card p-6 space-y-4 lg:col-span-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-lg font-extrabold text-white">Plantillas de Respuesta Rápida por WhatsApp</h2>
+                  <p class="text-xs text-ink-400">Variables disponibles: {`{nombre}`}, {`{empresa}`}, {`{servicios}`}</p>
+                </div>
+                <button type="button" id="btn-add-template" class="cursor-pointer rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">
+                  + Nueva Plantilla
+                </button>
+              </div>
+              <div id="cfg-templates-editor" class="grid gap-4 md:grid-cols-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== DRAWER LATERAL FICHA DE LEAD ==================== -->
+    <div id="lead-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs">
+      <aside class="ml-auto flex h-full w-full max-w-xl flex-col border-l border-white/15 bg-[#0C101A] shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+          <div>
+            <span id="drawer-ticket" class="font-mono text-xs font-bold text-spark">NUEVO LEAD</span>
+            <h2 id="drawer-title" class="text-xl font-black text-white">Ficha del Prospecto</h2>
+          </div>
+          <button type="button" id="drawer-close" class="grid size-9 cursor-pointer place-items-center rounded-full border border-white/15 text-ink-300 hover:text-white">
+            ✕
+          </button>
+        </div>
+
+        <div class="kanban-scroll flex-1 space-y-5 overflow-y-auto px-6 py-5">
+          <form id="drawer-lead-form" class="space-y-4">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="block text-xs">
+                <span class="text-ink-400">Nombre *</span>
+                <input id="dl-nombre" required class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Empresa / Medio / Canal</span>
+                <input id="dl-empresa" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">WhatsApp</span>
+                <input id="dl-whatsapp" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Email</span>
+                <input id="dl-email" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label class="block text-xs">
+                <span class="text-ink-400">Etapa Pipeline</span>
+                <select id="dl-etapa" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-2.5 py-2 text-white">
+                  <option value="nuevo">Nuevo</option>
+                  <option value="contactado">Contactado</option>
+                  <option value="diagnostico">Diagnóstico / Meet</option>
+                  <option value="propuesta">Propuesta Enviada</option>
+                  <option value="ganado">Cerrado Ganado</option>
+                  <option value="perdido">Pausado / Perdido</option>
+                </select>
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Vertical</span>
+                <select id="dl-vertical" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-2.5 py-2 text-white">
+                  <option value="medios-streamers">Medios &amp; Streamers</option>
+                  <option value="web-autor">Web de Autor</option>
+                  <option value="ia-automatizacion">Soluciones IA</option>
+                  <option value="crm-sistemas">Panel CRM / Sistema</option>
+                  <option value="ecommerce-eventos">E-Commerce / Eventos</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Prioridad</span>
+                <select id="dl-prioridad" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-2.5 py-2 text-white">
+                  <option value="alta">Alta</option>
+                  <option value="media">Media</option>
+                  <option value="baja">Baja</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label class="block text-xs">
+                <span class="text-ink-400">Moneda</span>
+                <select id="dl-moneda" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-2.5 py-2 text-white">
+                  <option value="USD">USD</option>
+                  <option value="ARS">ARS</option>
+                </select>
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Valor Estimado</span>
+                <input id="dl-valor" type="number" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white" />
+              </label>
+              <label class="block text-xs">
+                <span class="text-ink-400">Próximo Seguimiento</span>
+                <input id="dl-followup" type="date" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-2.5 py-2 text-white" />
+              </label>
+            </div>
+
+            <div class="block text-xs">
+              <span class="text-ink-400">Servicios de interés</span>
+              <div class="mt-1.5 flex flex-wrap gap-1.5" id="dl-services-wrap">
+                {
+                  SERVICES.map((s) => (
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="dl-svc" value={s.title} class="peer sr-only" />
+                      <span class="inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-ink-300 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white">
+                        {s.title}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </div>
+
+            <label class="block text-xs">
+              <span class="text-ink-400">Brief / Mensaje del Lead</span>
+              <textarea id="dl-mensaje" rows="3" class="mt-1 w-full rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-white"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <button type="button" id="dl-delete-btn" class="cursor-pointer rounded-lg border border-red-500/30 px-3 py-2 font-mono text-xs text-red-300 hover:bg-red-500/10">
+                Eliminar Lead
+              </button>
+              <button type="submit" class="btn-primary cursor-pointer !py-2.5 !text-xs">Guardar Cambios</button>
+            </div>
+          </form>
+
+          <!-- Lanzador Rápido WhatsApp con Plantillas -->
+          <div id="drawer-wa-box" class="rounded-2xl border border-emerald-500/35 bg-emerald-500/5 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold tracking-wider text-emerald-400 uppercase">WhatsApp 1 Clic con Plantilla</h3>
+              <select id="dl-wa-tpl-select" class="rounded-lg border border-white/15 bg-[#07090F] px-2.5 py-1 text-xs text-white"></select>
+            </div>
+            <textarea id="dl-wa-preview" rows="3" class="w-full rounded-lg border border-white/10 bg-[#07090F] p-2.5 text-xs text-ink-200"></textarea>
+            <button type="button" id="dl-send-wa-btn" class="w-full cursor-pointer rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-black text-ink transition hover:brightness-110">
+              Abrir WhatsApp y Registrar Contacto ↗
+            </button>
+          </div>
+
+          <!-- Timeline de Notas -->
+          <div id="drawer-notes-box" class="space-y-3 border-t border-white/10 pt-4">
+            <h3 class="text-xs font-extrabold tracking-wider text-ink-300 uppercase">Historial &amp; Notas Internas</h3>
+            <div class="flex gap-2">
+              <input id="dl-note-input" placeholder="Anotar llamada, presupuesto o próximo paso..." class="flex-1 rounded-lg border border-white/10 bg-[#07090F] px-3 py-2 text-xs text-white" />
+              <button type="button" id="dl-add-note-btn" class="btn-primary cursor-pointer !rounded-lg !px-3.5 !py-2 !text-xs">+ Nota</button>
+            </div>
+            <div id="dl-notes-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/panel-app';
+  </script>
+</Layout>

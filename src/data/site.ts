@@ -1,35 +1,39 @@
-// Datos centrales del sitio. Editá acá contactos, servicios y textos.
+// Datos centrales del estudio Soluweb. Editables también en vivo desde /panel.
 export const SITE = {
   name: 'Soluweb',
   url: 'https://soluweb.com.ar',
-  title: 'Soluweb | IA, automatización, CRM y sistemas de gestión para tu negocio',
+  title: 'Soluweb | Diseño Web Personalizado, Soluciones de IA y Automatización para Empresas y Medios',
   description:
-    'Incorporamos inteligencia artificial, automatizaciones, CRM y sistemas de gestión a medida para que tu PyME venda más y trabaje menos. Desde Tucumán para toda Argentina y LATAM.',
+    'Estudio de desarrollo web de autor e inteligencia artificial aplicada. Creamos páginas web a medida (cero plantillas), agentes IA, clipeadores y noticias automáticas para medios y streamers, y paneles CRM integrados.',
   email: 'soluweb@gmail.com',
   whatsapp: '543855861884',
   whatsappDisplay: '+54 9 385 586-1884',
-  location: 'Tucumán, Argentina',
+  location: 'Tucumán, Argentina · Proyectos en toda Argentina y LATAM',
   social: {
-    instagram: '', // completar: https://instagram.com/...
-    linkedin: '', // completar: https://linkedin.com/company/...
-    facebook: '',
+    instagram: 'https://instagram.com/soluweb.ia',
+    youtube: 'https://youtube.com/@soluwebia',
+    linkedin: 'https://linkedin.com/company/soluweb',
+    tiktok: '',
   },
 };
 
-export const waLink = (text = 'Hola Soluweb! Quiero automatizar mi negocio.') =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+export const waLink = (
+  text = 'Hola Soluweb! Quiero cotizar un diseño web a medida o solución con IA.',
+  phone = SITE.whatsapp
+) => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
 
 export const NAV = [
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Resultados', href: '/#resultados' },
-  { label: 'Soluciones', href: '/#soluciones' },
+  { label: 'Cómo funciona', href: '/#demo' },
+  { label: 'Resultados', href: '/#casos' },
   { label: 'Proceso', href: '/#proceso' },
-  { label: 'Nosotros', href: '/#nosotros' },
   { label: 'FAQ', href: '/#faq' },
 ];
 
 export type Service = {
   id: string;
+  indexCode: string;
+  bentoSpan: string;
   title: string;
   short: string;
   needTag: string;
@@ -42,212 +46,442 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: 'ia',
-    title: 'IA para tu negocio',
-    short: 'Chatbots, agentes y asistentes 24/7',
-    needTag: 'Evitá perder ventas fuera de horario',
-    impactMetric: 'Responde en 2 seg · +64% cierres',
+    id: 'web',
+    indexCode: '01 // WEB DE AUTOR',
+    bentoSpan: 'lg:col-span-7',
+    title: 'Diseño y Desarrollo Web Personalizado',
+    short: 'UI/UX de autor · Cero plantillas genéricas · SEO Técnico',
+    needTag: 'Diferenciate de los sitios clones hechos con IA',
+    impactMetric: 'Carga < 0.6s · Panel CMS + CRM propio',
     description:
-      'Asistentes inteligentes que escuchan audios, cotizan, califican y agendan turnos 24/7 en WhatsApp, Instagram y tu web, entrenados con los datos reales de tu empresa.',
+      'Diseñamos y programamos sitios web corporativos, landings de alta conversión y plataformas interactivas con dirección de arte única, arquitectura Astro/Next de velocidad extrema y su propio panel de gestión integrado.',
     bullets: [
-      'Agentes de IA para WhatsApp e Instagram (texto y audio)',
-      'Asistentes internos entrenados con tu catálogo y precios',
-      'Calificación automática de leads y agenda en Google Calendar',
-      'Derivación inteligente a vendedor humano cuando está listo',
+      'Dirección de arte y UX/UI a medida: nunca usamos plantillas repetidas',
+      'Panel propio de edición de contenidos y gestión de leads integrado',
+      'SEO técnico avanzado (@graph JSON-LD, Core Web Vitals y llms.txt para buscadores IA)',
+      'Microinteracciones e interfaces animadas que elevan el valor percibido de tu marca',
+    ],
+    image: 'svc-web',
+    featured: true,
+  },
+  {
+    id: 'ia',
+    indexCode: '02 // IA APLICADA',
+    bentoSpan: 'lg:col-span-5',
+    title: 'Agentes y Soluciones de IA',
+    short: 'Asistentes RAG · Calificación de leads · Atención 24/7',
+    needTag: 'Inteligencia artificial entrenada con tu negocio real',
+    impactMetric: 'Respuesta en < 2 seg · Multi-canal',
+    description:
+      'Implementamos agentes conversacionales inteligentes en tu web, WhatsApp e Instagram que entienden audios, consultan tus documentos o catálogo mediante RAG, califican oportunidades y agendan reuniones sin sonar robóticos.',
+    bullets: [
+      'Asistentes multicanal en Web, WhatsApp Cloud API e Instagram DM',
+      'Base de conocimiento RAG con tus servicios, precios y PDFs actualizados',
+      'Calificación automática de prospectos y envío directo a tu panel CRM',
+      'Copilotos internos para redactar propuestas, resumir reuniones y asistir al equipo',
     ],
     image: 'svc-ia',
     featured: true,
   },
   {
-    id: 'automatizacion',
-    title: 'Automatización de procesos',
-    short: 'n8n · Make · Zapier · Cero carga manual',
-    needTag: 'Chau a copiar y pegar entre planillas',
-    impactMetric: '-20 hs/semana de tareas mecánicas',
-    description:
-      'Eliminamos las tareas repetitivas: cuando entra una venta o pago, el sistema emite la factura ARCA, descuenta stock y envía el comprobante por WhatsApp solo.',
-    bullets: [
-      'Flujos automáticos con n8n, Make y APIs oficiales',
-      'Facturación electrónica ARCA/AFIP y envío de comprobantes',
-      'Seguimiento automático de cobranzas y vencimientos',
-      'Alertas y reportes diarios en el WhatsApp del dueño',
-    ],
-    image: 'svc-automatizacion',
-    featured: true,
-  },
-  {
     id: 'crm',
-    title: 'CRM y gestión de clientes',
-    short: 'Embudo comercial y seguimiento activo',
-    needTag: 'Que ningún presupuesto quede olvidado',
-    impactMetric: '+42% conversión en seguimiento',
+    indexCode: '03 // PANELES & CRM',
+    bentoSpan: 'lg:col-span-5',
+    title: 'Paneles CRM y Sistemas Web a Medida',
+    short: 'Kanban comercial · Gestión web · Sin licencias en USD',
+    needTag: 'Todo tu embudo y tu web bajo tu propio control',
+    impactMetric: '+42% cierre con seguimiento activo',
     description:
-      'Centralizamos todas las consultas de WhatsApp, Instagram y web en un embudo visual para que tu equipo comercial sepa a quién llamar hoy y cuánto dinero hay en juego.',
+      'Construimos el software interno exacto que tu operación requiere: paneles CRM con pipeline visual, gestores de contenido, tiqueteras, turneros inteligentes y portales privados integrados directamente dentro de tu sitio web.',
     bullets: [
-      'Implementación de CRM a medida, Kommo, HubSpot u Odoo',
-      'Recordatorios automáticos de presupuestos sin responder',
-      'Historial unificado de chats, llamadas y cotizaciones',
-      'Métricas de cierre por vendedor y canal en tiempo real',
+      'CRM propio dentro de tu dominio, sin licencias por usuario',
+      'Historial de leads, alertas de seguimiento, notas y plantillas de WhatsApp en 1 clic',
+      'Sistemas de reservas, acreditaciones, stock o portales para clientes y socios',
+      'Infraestructura propia en la nube sin pagar licencias mensuales por usuario',
     ],
     image: 'svc-crm',
   },
   {
-    id: 'gestion',
-    title: 'Sistemas de gestión a medida',
-    short: 'ERP · Stock · Turnos · Facturación ARCA',
-    needTag: 'Todo tu negocio en un solo panel',
-    impactMetric: '100% adaptado a tu operación',
+    id: 'medios',
+    indexCode: '04 // MEDIA & STREAM TECH',
+    bentoSpan: 'lg:col-span-7',
+    title: 'Clipeadores y Noticias Automáticas con IA',
+    short: 'Para Streamers · Radios en Vivo · Podcasters · Portales',
+    needTag: 'Escalá contenido diario en minutos sin saturar edición',
+    impactMetric: 'Clips 9:16 + Redacción SEO en piloto automático',
     description:
-      'Desarrollamos el software exacto que tu empresa necesita: control de stock multi-sucursal, caja diaria, cuentas corrientes, turnos y facturación electrónica.',
+      'Creamos ecosistemas de IA para medios digitales, radios, canales de streaming y creadores: desde clipeadores automáticos que detectan momentos virales y exportan en 9:16 con subtítulos dinámicos, hasta motores de noticias automáticas con estilo editorial propio.',
     bullets: [
-      'ERP web y móvil sin pagar licencias en dólares por usuario',
-      'Control de stock, depósito, pedidos y alertas de reposición',
-      'Facturación electrónica integrada con ARCA / AFIP',
-      'Permisos por rol para empleados, encargados y socios',
+      'Clipeador Automático IA: detecta picos virales del vivo, encuadra al hablante en 9:16 y subtitula',
+      'Motor de Noticias Automáticas: transforma cables, RSS o audios de radio en notas SEO completas',
+      'Generación automática de placas gráficas y portadas de noticias con tu branding',
+      'Publicación multiplataforma programada hacia YouTube Shorts, Reels, TikTok y tu portal',
     ],
     image: 'svc-gestion',
+    featured: true,
   },
   {
-    id: 'integraciones',
-    title: 'Integraciones y APIs',
-    short: 'Tus herramientas hablando entre sí',
-    needTag: 'Uní tus sistemas sin cambiar todo',
-    impactMetric: 'Sincronización en tiempo real',
+    id: 'automatizacion',
+    indexCode: '05 // FLUJOS & APIS',
+    bentoSpan: 'lg:col-span-6',
+    title: 'Automatización de Procesos e Integraciones',
+    short: 'n8n · Make · Webhooks · Orquestación de sistemas',
+    needTag: 'Conectá tus plataformas sin fricción manual',
+    impactMetric: '-20 hs/semana en tareas operativas',
     description:
-      'Conectamos las plataformas que ya usás para que funcionen como un único ecosistema: tienda online, Mercado Pago, bancos, WhatsApp, CRM y tu ERP.',
+      'Orquestamos tus herramientas con flujos automáticos en n8n, webhooks y APIs privadas para que cada formulario, pago, publicación o mensaje dispare acciones sincronizadas en tiempo real.',
     bullets: [
-      'Integración con Mercado Pago, Tienda Nube y WooCommerce',
-      'Conciliación automática de pagos y transferencias',
-      'Conexión con WhatsApp Cloud API y Google Workspace',
-      'Webhooks y APIs privadas de alta disponibilidad',
+      'Flujos n8n y Make de alta disponibilidad con manejo de errores',
+      'Integración con pasarelas de pago (Mercado Pago, Stripe), Google Workspace y Meta API',
+      'Sincronización bidireccional entre web, CRM, formularios y canales de comunicación',
+      'Alertas instantáneas y reportes ejecutivos diarios en WhatsApp o Telegram',
+    ],
+    image: 'svc-automatizacion',
+  },
+  {
+    id: 'identidad',
+    indexCode: '06 // BRAND & MOTION UI',
+    bentoSpan: 'lg:col-span-6',
+    title: 'Diseño UI, Branding Digital & Motion Graphics',
+    short: 'Sistemas visuales · Animación Rive · Kits para Canales',
+    needTag: 'Estética memorable que impone autoridad desde el primer clic',
+    impactMetric: 'Identidad única · Piezas listas para escalar',
+    description:
+      'Diseñamos la identidad visual y el sistema de movimiento de tu proyecto digital: branding de alto contraste, interfaces interactivas tipo Rive, overlays para streaming y kits gráficos listos para YouTube y redes.',
+    bullets: [
+      'Sistemas de diseño UI/UX con tipografía editorial y componentes propios',
+      'Motion UI interactivo estilo Rive para destacar productos y explicar tecnología',
+      'Kits de identidad completos para canales de YouTube, streams, radios y lanzamientos',
+      'Creatividades y videos programáticos de respuesta directa para campañas digitales',
     ],
     image: 'svc-integraciones',
-  },
-  {
-    id: 'web',
-    title: 'Webs y tiendas online con IA',
-    short: 'Diseñadas para convertir visitas en clientes',
-    needTag: 'Tu vidriera vendiendo las 24 horas',
-    impactMetric: 'Carga < 0.8s + Asistente IA activo',
-    description:
-      'Sitios corporativos, landing pages y e-commerce de alto impacto visual, conectados desde el día uno a tu asistente de IA, pasarela de pagos y CRM.',
-    bullets: [
-      'Landing pages y e-commerce optimizados para conversión',
-      'Widget de asistente IA integrado para cerrar ventas en vivo',
-      'Catálogo y stock sincronizado con tu sistema central',
-      'SEO técnico, velocidad extrema y analítica de anuncios',
-    ],
-    image: 'svc-web',
   },
 ];
 
 export const TOOLS = [
+  'Astro',
+  'Next.js',
+  'TypeScript',
   'OpenAI',
   'Claude',
   'Gemini',
+  'FFmpeg · Whisper IA',
   'n8n',
-  'Make',
-  'Zapier',
-  'WhatsApp Business API',
-  'HubSpot',
-  'Odoo',
-  'Kommo',
-  'Google Workspace',
-  'Mercado Pago',
-  'Tienda Nube',
   'Firebase',
   'Supabase',
-  'Notion',
+  'Rive Motion',
+  'WhatsApp Cloud API',
+  'Tailwind CSS',
+  'HubSpot · Kommo',
+  'Mercado Pago',
 ];
 
 export const PAINS = [
   {
-    beforeBadge: 'Domingo 23:30 hs',
-    title: 'Respondés tarde o repetís los mismos mensajes todo el día',
-    fix: 'Un Agente de IA contesta audio y texto en 2 segundos, cotiza y agenda turnos 24/7.',
+    beforeBadge: 'Web genérica',
+    title: 'Tu sitio web parece una plantilla genérica hecha con IA igual a la de tu competencia',
+    fix: 'Diseñamos una web de autor con arquitectura visual propia, carga menor a 0.6s y panel CRM/CMS integrado para editar todo y captar leads sin intermediarios.',
   },
   {
-    beforeBadge: 'Caos operativo',
-    title: 'Tus datos están dispersos en 10 planillas de Excel y cuadernos',
-    fix: 'Un panel central donde ventas, stock, caja y facturación ARCA se actualizan solos.',
+    beforeBadge: 'Medios & Streams',
+    title: 'Transmitís horas de vivo o generás noticias todos los días pero perdés horas recortando clips y subiendo notas',
+    fix: 'Nuestro Clipeador IA recorta los mejores momentos en 9:16 con subtítulos y el motor de Noticias Automáticas redacta, grafica y publica en tu portal.',
   },
   {
-    beforeBadge: 'Ventas perdidas',
-    title: 'Envían presupuestos y nadie les hace seguimiento a tiempo',
-    fix: 'Un CRM inteligente que avisa a tu equipo y reactiva clientes indecisos automáticamente.',
+    beforeBadge: 'Leads sueltos',
+    title: 'Las consultas llegan por formularios, Instagram o WhatsApp y terminan olvidadas sin seguimiento',
+    fix: 'Centralizamos cada lead en un CRM visual dentro de tu web, calificado por IA, con recordatorios y mensajes de WhatsApp en 1 clic.',
   },
   {
-    beforeBadge: 'Doble trabajo',
-    title: 'Tu equipo carga el mismo pedido en 3 lugares distintos',
-    fix: 'Automatizaciones que conectan WhatsApp, Mercado Pago, stock y facturación sin errores.',
+    beforeBadge: 'Procesos desconectados',
+    title: 'Usás 5 herramientas que no se hablan entre sí y tu equipo pierde tiempo pasando datos a mano',
+    fix: 'Conectamos tu web, agentes IA, APIs y flujos en n8n para que la operación corra sola y escalable las 24 horas.',
   },
 ];
 
 export const INDUSTRIES = [
   {
-    name: 'Comercios y distribuidoras',
-    items: ['Pedidos y cotizaciones 24/7 por WhatsApp IA', 'Stock sincronizado entre depósito, local y web', 'Facturación ARCA y envío de comprobante automático'],
+    name: 'Medios Digitales y Portales de Noticias',
+    items: [
+      'Redacción automática con línea editorial propia y SEO estructurado',
+      'Generación instantánea de placas y banners de portada con tu marca',
+      'Curación de fuentes RSS, audios de radio y publicación multiplataforma',
+    ],
   },
   {
-    name: 'Salud, clínicas y estética',
-    items: ['Agenda de turnos por WhatsApp con IA', 'Recordatorios 24h antes (-80% ausentismo)', 'Historia clínica y caja diaria centralizada'],
+    name: 'Streamers, Radios en Vivo y Creadores',
+    items: [
+      'Clipeador automático IA con detección de momentos virales y recorte 9:16',
+      'Subtítulos dinámicos, reencuadre inteligente y exportación a Shorts/Reels/TikTok',
+      'Kits visuales para YouTube, overlays, sitios web propios y tienda de comunidad',
+    ],
   },
   {
-    name: 'Inmobiliarias y desarrolladoras',
-    items: ['Calificación automática de leads por presupuesto y zona', 'CRM de propiedades con alertas a vendedores', 'Envío instantáneo de fichas y agendado de visitas'],
+    name: 'Empresas y Servicios Profesionales',
+    items: [
+      'Páginas web personalizadas de alto impacto (cero plantillas repetidas)',
+      'Agentes IA entrenados con tus servicios que califican prospectos 24/7',
+      'Panel CRM integrado para controlar cotizaciones, notas y cierres',
+    ],
   },
   {
-    name: 'Educación e institutos',
-    items: ['Inscripciones y cobro de matrículas automatizado', 'Asistente IA para responder dudas de alumnos 24/7', 'Control de cuotas, vencimientos y certificados'],
+    name: 'Productoras, Eventos y Entretenimiento',
+    items: [
+      'Plataformas web de venta de entradas, acreditaciones QR y control en vivo',
+      'Asistente IA en WhatsApp e Instagram para responder dudas del evento',
+      'Automatización de post-venta, recordatorios y base de asistentes en CRM',
+    ],
   },
   {
-    name: 'Estudios y servicios profesionales',
-    items: ['Recepción y lectura automática de comprobantes', 'Seguimiento de presupuestos y abonos mensuales', 'Reportes automáticos por WhatsApp a tus clientes'],
+    name: 'Salud, Clínicas y Centros Especializados',
+    items: [
+      'Web de autor con reserva de turnos online y recordatorios automáticos',
+      'Asistente IA que responde audios, informa coberturas y agenda por profesional',
+      'Panel interno de seguimiento de pacientes y derivaciones',
+    ],
   },
   {
-    name: 'Gastronomía y franquicias',
-    items: ['Toma de pedidos y reservas sin demoras', 'Control de stock crítico de insumos y proveedores', 'Reactivación automática de clientes frecuentes'],
+    name: 'E-Commerce, Marcas y Proyectos Digitales',
+    items: [
+      'Tiendas y landings diseñadas a medida orientadas a conversión real',
+      'Asesor de compras IA conectado en vivo a tu catálogo y variantes',
+      'Automatizaciones de carritos, post-compra y reactivación en CRM',
+    ],
   },
 ];
 
 export const PROCESS = [
-  { step: '01', title: 'Diagnóstico', text: 'Relevamos tu operación en 20 minutos y detectamos los cuellos de botella. Sin costo.' },
-  { step: '02', title: 'Arquitectura', text: 'Diseñamos el flujo exacto (IA, CRM o sistema) con plazos cerrados y retorno medible.' },
-  { step: '03', title: 'Implementación', text: 'Construimos, entrenamos la IA con tus datos reales y conectamos tus canales.' },
-  { step: '04', title: 'Capacitación', text: 'Dejamos a tu equipo dominando la herramienta con tutoriales y soporte directo.' },
-  { step: '05', title: 'Escala continua', text: 'Medimos conversiones y horas ahorradas para seguir automatizando nuevas áreas.' },
+  {
+    step: '01',
+    title: 'Auditoría & Briefing',
+    text: 'Analizamos tu web, tus canales o tu flujo de contenido actual y definimos objetivos claros en 20 minutos.',
+  },
+  {
+    step: '02',
+    title: 'Dirección de Arte & Arquitectura',
+    text: 'Diseñamos la estética exacta (cero genérica) y la arquitectura técnica de IA, CRM o automatización.',
+  },
+  {
+    step: '03',
+    title: 'Desarrollo & Entrenamiento IA',
+    text: 'Programamos tu plataforma, entrenamos los agentes o clipeadores con tus reglas reales y conectamos APIs.',
+  },
+  {
+    step: '04',
+    title: 'Panel de Control Propio',
+    text: 'Te entregamos tu web con panel CMS y CRM integrado para que edites textos, veas leads y midas todo.',
+  },
+  {
+    step: '05',
+    title: 'Lanzamiento & Evolución',
+    text: 'Medimos rendimiento SEO, velocidad y conversión real para seguir escalando automatizaciones.',
+  },
 ];
 
 export const BENEFITS = [
-  { value: '2 seg', label: 'Tiempo de respuesta en WhatsApp 24/7' },
-  { value: '-80%', label: 'Tareas manuales repetitivas en tu equipo*' },
-  { value: '+64%', label: 'Más cierres al no enfriarse las consultas' },
-  { value: '100%', label: 'A medida de la realidad de tu negocio' },
+  { value: '< 0.6s', label: 'Velocidad de carga real en nuestras webs de autor' },
+  { value: '10x', label: 'Más clips y notas publicadas en medios y streams con IA' },
+  { value: '100%', label: 'Diseño y código propios, sin plantillas clonadas' },
+  { value: '24/7', label: 'Captura, calificación IA y panel CRM activo en tu web' },
 ];
 
 export const FAQS = [
   {
-    q: '¿Necesito saber de tecnología para usar las soluciones?',
-    a: 'No. Diseñamos interfaces súper claras y dejamos todo funcionando en el WhatsApp y celular que ya usás todos los días. Además capacitamos a tu equipo paso a paso.',
+    q: '¿Cuánto cuesta?',
+    a: 'Cada proyecto es a medida. Después de una charla de 15 minutos te enviamos una propuesta con precio cerrado y plazos, sin compromiso.',
   },
   {
-    q: '¿Cuánto tarda una implementación?',
-    a: 'Un agente de IA para WhatsApp o flujo de automatización está operativo en 1 a 2 semanas. Un sistema de gestión ERP a medida se entrega por etapas funcionales entre 3 y 8 semanas.',
+    q: '¿En cuánto tiempo está listo?',
+    a: 'Una web o un asistente de IA suele estar listo en 1 a 3 semanas. Los sistemas más grandes se entregan por etapas.',
   },
   {
-    q: '¿Tengo que cambiar las herramientas que ya uso?',
-    a: 'No necesariamente. Conectamos y potenciamos lo que ya usás (planillas de Google, Mercado Pago, Tienda Nube, ARCA/AFIP, WhatsApp) y solo reemplazamos lo que te está frenando.',
+    q: '¿Necesito saber de tecnología?',
+    a: 'No. Nos encargamos de todo y te dejamos herramientas simples para ver tus consultas y editar tu web.',
   },
   {
-    q: '¿El chatbot de IA suena como un robot frío?',
-    a: 'Todo lo contrario: entrenamos a tu Agente IA con el tono de tu marca, tus precios reales, entiende audios de WhatsApp y sabe cuándo derivar la charla a un vendedor humano.',
+    q: '¿La IA suena robótica?',
+    a: 'No. La entrenamos con tus precios, tus respuestas y tu forma de hablar. Cuando hace falta, deriva la charla a una persona.',
   },
   {
-    q: '¿Mis datos y los de mis clientes están seguros?',
-    a: 'Sí. Utilizamos infraestructura oficial en la nube con encriptación, backups automáticos diarios y permisos por rol. Toda la base de datos e historial es 100% propiedad de tu empresa.',
+    q: '¿El código y los datos son míos?',
+    a: 'Sí. Todo queda en tus propias cuentas, sin ataduras ni licencias mensuales por usuario.',
   },
   {
-    q: '¿Cómo empezamos y cómo se presupuesta?',
-    a: 'Empezamos con una sesión de diagnóstico gratuita por WhatsApp o Meet. Te entregamos una propuesta cerrada por proyecto (sin sorpresas ni licencias ocultas en dólares).',
+    q: '¿Trabajan con medios y streamers?',
+    a: 'Sí. Tenemos clipeadores IA que convierten tus vivos en clips 9:16 y motores de noticias automáticas. Mirá /medios.',
+  },
+];
+
+export const PILLARS = [
+  {
+    id: 'web',
+    vertical: 'web-autor',
+    serviceTitle: 'Diseño y Desarrollo Web Personalizado',
+    title: 'Webs que venden',
+    outcome: 'Diseño a medida, rápido y pensado para que te escriban.',
+    bullets: ['Diseño propio, sin plantillas', 'Carga en menos de 1 segundo', 'SEO para Google y buscadores IA'],
+    image: 'svc-web',
+    waText: 'Hola Soluweb! Quiero una web nueva para mi negocio.',
+  },
+  {
+    id: 'ia',
+    vertical: 'ia-automatizacion',
+    serviceTitle: 'Agentes y Soluciones de IA',
+    title: 'WhatsApp e Instagram con IA',
+    outcome: 'Un asistente que responde, califica y agenda las 24 hs.',
+    bullets: ['Entiende audios y texto', 'Responde con tus precios y stock', 'Agenda reuniones solo'],
+    image: 'svc-ia',
+    waText: 'Hola Soluweb! Quiero automatizar mi WhatsApp con IA.',
+  },
+  {
+    id: 'crm',
+    vertical: 'crm-sistemas',
+    serviceTitle: 'Paneles CRM y Sistemas Web a Medida',
+    title: 'CRM y sistemas a medida',
+    outcome: 'Todas tus consultas ordenadas. Ningún presupuesto olvidado.',
+    bullets: ['Embudo visual de ventas', 'Seguimiento automático por WhatsApp', 'Sin licencias por usuario'],
+    image: 'svc-crm',
+    waText: 'Hola Soluweb! Quiero un CRM o sistema a medida.',
+  },
+];
+
+export const EXTRA_SERVICES: Array<{ label: string; href?: string; waText?: string }> = [
+  { label: 'Clipeador IA 9:16 para streamers y radios', href: '/medios' },
+  { label: 'Noticias automáticas para medios', href: '/medios' },
+  { label: 'Automatizaciones e integraciones (n8n, APIs)', waText: 'Hola Soluweb! Quiero automatizar procesos de mi negocio.' },
+  { label: 'Branding y motion graphics', waText: 'Hola Soluweb! Quiero trabajar la identidad visual de mi marca.' },
+];
+
+export const DEMOS = [
+  {
+    id: 'crm',
+    video: '/media/demo-crm.mp4',
+    poster: '/media/demo-crm.webp',
+    title: 'Seguimiento automático',
+    caption: 'El CRM le escribe al cliente en el momento justo.',
+  },
+  {
+    id: 'instagram',
+    video: '/media/demo-instagram.mp4',
+    poster: '/media/demo-instagram.webp',
+    title: 'Comentario → DM → venta',
+    caption: 'Cada comentario en Instagram se convierte en una conversación.',
+  },
+  {
+    id: 'automatizacion',
+    video: '/media/demo-automatizacion.mp4',
+    poster: '/media/demo-automatizacion.webp',
+    title: 'Adiós al trabajo manual',
+    caption: 'Planillas, facturas y avisos funcionando solos.',
+  },
+];
+
+export const BEFORE_AFTER = [
+  { before: 'Consultas sin responder de noche y los fines de semana', after: 'IA que responde en 2 segundos, 24/7' },
+  { before: 'Presupuestos olvidados en el chat o en un Excel', after: 'Un CRM que hace el seguimiento por vos' },
+  { before: 'Una web linda que nadie usa para escribirte', after: 'Una web pensada para generar consultas' },
+  { before: 'Horas pasando datos de una app a otra', after: 'Procesos conectados que corren solos' },
+];
+
+export const STEPS = [
+  {
+    step: '01',
+    title: 'Charla de 15 min',
+    text: 'Gratis y sin compromiso. Entendemos tu negocio y dónde se pierden ventas.',
+  },
+  {
+    step: '02',
+    title: 'Propuesta clara',
+    text: 'Qué hacemos, cuánto cuesta y en cuánto tiempo. Sin letra chica.',
+  },
+  {
+    step: '03',
+    title: 'Lanzamiento en 1–3 semanas',
+    text: 'Te entregamos todo funcionando y te acompañamos después.',
+  },
+];
+
+export type PortfolioCase = {
+  id: string;
+  tag: string;
+  title: string;
+  vertical: string;
+  summary: string;
+  metric: string;
+  url?: string;
+  visible: boolean;
+};
+
+export const PORTFOLIO_CASES: PortfolioCase[] = [
+  {
+    id: 'case-media-stream',
+    tag: 'MEDIA & STREAM TECH',
+    title: 'Clipeador IA 9:16 para Streaming & Radio en Vivo',
+    vertical: 'Streamers y Radios',
+    summary:
+      'Pipeline automatizado que ingesta transmisiones largas, puntúa momentos virales con transcripción inteligente, reencuadra en vertical 9:16 y renderiza subtítulos dinámicos con branding del canal.',
+    metric: 'De 3 hs de edición a 8 minutos en automático',
+    url: '#contacto',
+    visible: true,
+  },
+  {
+    id: 'case-news-engine',
+    tag: 'NOTICIAS AUTOMÁTICAS',
+    title: 'Redacción Digital & Generador de Placas Editoriales',
+    vertical: 'Portales de Noticias',
+    summary:
+      'Orquestación editorial en n8n + LLM entrenado en tono periodístico local: transforma cables y audios en notas con SEO Schema, bajada, tags y placas sociales 327x256 / 1080x1350 listas.',
+    metric: '+10x velocidad de publicación diaria',
+    url: '#contacto',
+    visible: true,
+  },
+  {
+    id: 'case-web-crm',
+    tag: 'WEB DE AUTOR + CRM',
+    title: 'Plataforma Web Personalizada con Panel CRM Integrado',
+    vertical: 'Empresas y Estudios',
+    summary:
+      'Sitio editorial ultra rápido en Astro + Tailwind conectado en tiempo real a Cloud Firestore: captura briefs calificados, los organiza en un tablero Kanban privado y permite editar la web en vivo.',
+    metric: 'Carga < 0.6s · 100% control propio',
+    url: '#contacto',
+    visible: true,
+  },
+  {
+    id: 'case-ticketing',
+    tag: 'PLATAFORMA A MEDIDA',
+    title: 'Web Apps de Eventos, Ticketing QR y Agentes IA',
+    vertical: 'Productoras y Eventos',
+    summary:
+      'Arquitecturas web a medida para venta de accesos, acreditación instantánea por WhatsApp y asistentes conversacionales que responden dudas 24/7 sin colapsar soporte.',
+    metric: 'Acreditación instantánea 24/7',
+    url: '#contacto',
+    visible: true,
+  },
+];
+
+export const DEFAULT_WA_TEMPLATES = [
+  {
+    id: 'tpl-bienvenida',
+    name: 'Bienvenida & Diagnóstico',
+    stage: 'nuevo',
+    body: 'Hola {nombre}! Cómo estás? Soy Cristian de Soluweb. Recibimos tu consulta sobre {servicios}. Contame brevemente qué objetivo querés priorizar esta semana así coordinamos una llamada de 15 min.',
+  },
+  {
+    id: 'tpl-web-autor',
+    name: 'Propuesta Web de Autor + CRM',
+    stage: 'diagnostico',
+    body: 'Hola {nombre}! Ya revisé lo que necesitás para {empresa}. Te preparé un enfoque de diseño web a medida (cero plantillas) con su propio panel CRM integrado. ¿Te queda bien que lo veamos hoy o mañana por Meet?',
+  },
+  {
+    id: 'tpl-medios-stream',
+    name: 'Demo Clipeador IA & Noticias Automáticas',
+    stage: 'diagnostico',
+    body: 'Hola {nombre}! Qué bueno lo de {empresa}. Podemos mostrarte en vivo cómo funciona nuestro Clipeador Automático 9:16 y el motor de Noticias Automáticas adaptado al estilo de tu canal/medio. ¿Cuándo tenés 15 min?',
+  },
+  {
+    id: 'tpl-seguimiento',
+    name: 'Seguimiento Amable 48hs',
+    stage: 'propuesta',
+    body: 'Hola {nombre}! Pasaba a ver si pudiste revisar la propuesta para {empresa}. Si querés ajustar algún módulo de IA o diseño para arrancar por etapas, avisame y lo vemos juntos.',
   },
 ];

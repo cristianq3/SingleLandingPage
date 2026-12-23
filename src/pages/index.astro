@@ -2,32 +2,50 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import SocialProof from '../components/SocialProof.astro';
 import Contact from '../components/Contact.astro';
 import { img } from '../lib/images';
-import { SERVICES, TOOLS, PAINS, INDUSTRIES, PROCESS, BENEFITS, FAQS, waLink } from '../data/site';
+import {
+  TOOLS,
+  PILLARS,
+  EXTRA_SERVICES,
+  DEMOS,
+  BEFORE_AFTER,
+  PORTFOLIO_CASES,
+  STEPS,
+  FAQS,
+  waLink,
+} from '../data/site';
 
 const about = img('about');
-const processBg = img('process-bg');
 
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+
+const brollWaText = 'Hola Soluweb! Vi su web y quiero pedir mi diagnóstico gratis.';
+const afterWaText = 'Hola Soluweb! Quiero pasar al después y ordenar mis ventas con web, IA y CRM.';
+const callWaText = 'Hola Soluweb! Quiero agendar una charla de 15 min sin cargo.';
+const aboutWaText = 'Hola Soluweb! Quiero hablar directamente con ustedes sobre mi proyecto.';
 ---
 
 <Layout>
   <Hero />
 
-  <!-- Herramientas -->
-  <section aria-label="Tecnologías con las que trabajamos" class="border-y border-white/5 bg-ink-800/60 py-8">
-    <p class="mb-5 text-center text-xs font-semibold tracking-[0.2em] text-ink-400 uppercase">Conectamos las mejores tecnologías del mercado</p>
+  <!-- Tecnología -->
+  <section aria-label="Tecnología que usamos" class="border-y border-white/10 bg-[#090B11] py-6">
+    <p class="mb-3.5 text-center font-mono text-[11px] font-bold tracking-[0.2em] text-ink-400 uppercase">
+      Tecnología que usamos
+    </p>
     <div class="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
       <ul class="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
         {
           [...TOOLS, ...TOOLS].map((t, i) => (
-            <li class="font-display text-lg font-bold whitespace-nowrap text-ink-400 transition hover:text-white" aria-hidden={i >= TOOLS.length ? 'true' : undefined}>
+            <li
+              class="font-display text-base font-bold whitespace-nowrap text-ink-400 transition hover:text-white sm:text-lg"
+              aria-hidden={i >= TOOLS.length ? 'true' : undefined}
+            >
               {t}
             </li>
           ))
@@ -36,117 +54,59 @@ const faqLd = {
     </div>
   </section>
 
-  <!-- Problema / solución (Antes vs. Después) -->
-  <section class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-    <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-      <div class="max-w-2xl">
-        <span class="eyebrow">El cuello de botella</span>
-        <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">
-          ¿Tu equipo trabaja para los procesos, o los <span class="skew-tag">procesos</span> trabajan para tu equipo?
-        </h2>
-      </div>
-      <p class="max-w-md text-ink-300">
-        Si te reconocés en alguno de estos escenarios, hay horas de vida y ventas reales que se están escapando todas las semanas.
-      </p>
-    </div>
-
-    <div class="mt-12 grid gap-5 md:grid-cols-2">
-      {
-        PAINS.map((p) => (
-          <div class="card reveal group relative overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/50 sm:p-7">
-            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[11px] font-bold text-red-300 uppercase tracking-wider">
-              <span class="size-1.5 rounded-full bg-red-400"></span>
-              {p.beforeBadge}
-            </div>
-            <p class="flex items-start gap-3 text-lg font-bold text-white">
-              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-red-500/15 text-xs font-black text-red-400">✕</span>
-              {p.title}
-            </p>
-            <div class="mt-4 rounded-2xl border border-brand/30 bg-brand/10 p-4 transition group-hover:border-brand/60 group-hover:bg-brand/15">
-              <p class="flex items-start gap-3 text-sm font-medium text-ink-100">
-                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-black text-spark">✓</span>
-                <span>
-                  <strong class="block text-xs font-extrabold tracking-wider text-spark uppercase mb-0.5">Con Soluweb en automático:</strong>
-                  {p.fix}
-                </span>
-              </p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Servicios con visuales específicos de cada necesidad -->
-  <section id="servicios" class="relative py-24">
-    <div class="absolute top-1/3 left-0 -z-10 h-96 w-96 rounded-full bg-brand/15 blur-[120px]"></div>
+  <!-- Servicios (3 pilares) -->
+  <section id="servicios" class="relative py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="reveal mx-auto max-w-3xl text-center">
-        <span class="eyebrow">Servicios y sistemas en acción</span>
-        <h2 class="mt-4 text-3xl font-extrabold sm:text-5xl">
-          Soluciones concretas para cada <span class="text-gradient">necesidad</span> de tu negocio
-        </h2>
-        <p class="mt-4 text-lg text-ink-300">
-          Mirás el problema, ves cómo funciona el sistema por dentro y medís el resultado desde el primer mes.
-        </p>
+      <div class="reveal max-w-2xl">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="mt-4 text-3xl font-black sm:text-5xl">Tres formas de vender más</h2>
+        <p class="mt-4 text-lg text-ink-300">Elegí por dónde empezar. Después lo conectamos todo.</p>
       </div>
 
-      <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
         {
-          SERVICES.map((s) => {
-            const pic = img(s.image);
+          PILLARS.map((p) => {
+            const pic = img(p.image);
             return (
-              <article
-                id={s.id}
-                class:list={[
-                  'card reveal group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-2 hover:border-brand/60 hover:shadow-[0_25px_60px_-15px_rgba(15,51,255,0.35)]',
-                  s.featured && 'lg:col-span-1 border-brand/30',
-                ]}
-              >
-                {/* Imagen diseñada mostrando la necesidad y solución en interfaz real */}
-                <div class="relative aspect-[4/3] overflow-hidden border-b border-white/10 bg-ink-800">
+              <article class="studio-card reveal group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-brand/60">
+                <div class="aspect-[4/3] overflow-hidden border-b border-white/10 bg-ink-800">
                   {pic && (
                     <Image
                       src={pic}
-                      alt={`${s.title} - ${s.needTag}`}
-                      widths={[480, 760, 900]}
-                      sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-                      class="size-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                      alt={p.title}
+                      widths={[480, 760]}
+                      sizes="(min-width:768px) 33vw, 100vw"
+                      class="size-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   )}
-                  {s.featured && (
-                    <span class="skew-tag absolute top-3.5 left-4 text-[11px] font-extrabold tracking-wider uppercase shadow-lg">
-                      Más pedido
-                    </span>
-                  )}
-                  <span class="absolute right-3 bottom-3 rounded-full border border-spark/40 bg-ink-900/90 px-3 py-1 text-[11px] font-extrabold text-spark backdrop-blur">
-                    {s.impactMetric}
-                  </span>
                 </div>
 
-                <div class="flex flex-1 flex-col p-7">
-                  <div class="inline-flex w-fit items-center gap-1.5 rounded-md bg-brand/15 px-2.5 py-1 text-[11px] font-bold text-brand-200">
-                    <span class="size-1.5 rounded-full bg-spark"></span>
-                    {s.needTag}
-                  </div>
-                  <h3 class="mt-3 text-2xl font-extrabold text-white">{s.title}</h3>
-                  <p class="mt-1 text-xs font-semibold tracking-wider text-ink-400 uppercase">{s.short}</p>
-                  <p class="mt-3 text-sm leading-relaxed text-ink-300">{s.description}</p>
-                  <ul class="mt-5 space-y-2.5 text-sm">
-                    {s.bullets.map((b) => (
-                      <li class="flex gap-2.5 text-ink-200">
-                        <span class="mt-1.5 h-2 w-3 shrink-0 -skew-x-12 bg-brand" />
-                        {b}
+                <div class="flex flex-1 flex-col p-6">
+                  <h3 class="text-xl font-black text-white">{p.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-300">{p.outcome}</p>
+
+                  <ul class="mt-5 space-y-2 text-sm text-ink-200">
+                    {p.bullets.map((b) => (
+                      <li class="flex items-start gap-2.5">
+                        <svg class="mt-0.5 size-4 shrink-0 text-spark" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" />
+                        </svg>
+                        <span>{b}</span>
                       </li>
                     ))}
                   </ul>
+
                   <a
-                    href={waLink(`Hola Soluweb! Me interesa implementar: ${s.title}.`)}
+                    href={waLink(p.waText)}
+                    data-cms-wa
+                    data-cms-wa-text={p.waText}
                     target="_blank"
                     rel="noopener"
-                    class="mt-auto inline-flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 mt-6 text-sm font-bold text-white transition group-hover:border-brand group-hover:bg-brand"
+                    data-track="service_cta"
+                    data-track-label={p.title}
+                    class="mt-6 flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-bold text-white transition group-hover:border-brand group-hover:bg-brand"
                   >
-                    <span>Pedir demo de este servicio</span>
+                    <span>Quiero esto</span>
                     <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span>
                   </a>
                 </div>
@@ -155,146 +115,298 @@ const faqLd = {
           })
         }
       </div>
+
+      <div class="reveal mt-10 flex flex-wrap items-center gap-3">
+        <span class="text-sm font-semibold text-ink-400">También hacemos:</span>
+        {
+          EXTRA_SERVICES.map((item) =>
+            item.href ? (
+              <a
+                href={item.href}
+                class="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-ink-200 transition hover:border-brand/60 hover:text-white"
+              >
+                {item.label} →
+              </a>
+            ) : (
+              <a
+                href={waLink(item.waText)}
+                data-cms-wa
+                data-cms-wa-text={item.waText}
+                target="_blank"
+                rel="noopener"
+                data-track="extra_service_cta"
+                data-track-label={item.label}
+                class="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-ink-200 transition hover:border-brand/60 hover:text-white"
+              >
+                {item.label}
+              </a>
+            )
+          )
+        }
+      </div>
     </div>
   </section>
 
-  <!-- Beneficios -->
-  <section class="mx-auto max-w-7xl px-5 lg:px-8">
-    <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand px-8 py-14 shadow-[0_25px_70px_-15px_rgba(15,51,255,0.6)] sm:px-14">
-      <div class="absolute -top-20 -right-10 h-72 w-72 skew-x-[-18deg] bg-white/10"></div>
-      <div class="absolute -bottom-24 right-40 h-72 w-40 skew-x-[-18deg] bg-white/5"></div>
-      <div class="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- B-Roll Cinematográfico -->
+  <section id="enfoque" class="pb-20 lg:pb-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/12 bg-ink-800 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.8)] sm:aspect-[16/9] lg:aspect-[21/9]">
+        <video
+          src="/media/studio-broll.mp4"
+          poster="/media/studio-broll.webp"
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-inview-play
+          class="absolute inset-0 size-full object-cover"
+          aria-label="Estudio Soluweb: diseño web, inteligencia artificial y automatización en acción"
+        ></video>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" aria-hidden="true"></div>
+
+        <div class="relative flex h-full flex-col justify-end p-6 sm:p-10 lg:p-12">
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3.5 py-1 font-mono text-[10px] font-bold tracking-widest text-white uppercase backdrop-blur-md">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-spark opacity-75"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-spark"></span>
+            </span>
+            En piloto automático
+          </div>
+
+          <h2 class="mt-4 max-w-3xl text-2xl leading-[1.08] font-black text-white sm:text-4xl lg:text-5xl">
+            Diseño que genera confianza. IA que atiende al instante.
+          </h2>
+
+          <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                Sin plantillas
+              </span>
+              <span class="rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                Atención 24/7
+              </span>
+              <span class="rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                Seguimiento automático
+              </span>
+            </div>
+
+            <a
+              href={waLink(brollWaText)}
+              data-cms-wa
+              data-cms-wa-text={brollWaText}
+              target="_blank"
+              rel="noopener"
+              data-track="broll_cta"
+              class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink transition hover:bg-spark"
+            >
+              <span>Pedí tu diagnóstico gratis</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona (demos en video) -->
+  <section id="demo" class="border-y border-white/10 bg-[#090B11] py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2 class="mt-4 text-3xl font-black sm:text-5xl">Miralo en acción</h2>
+        <p class="mt-4 text-lg text-ink-300">Ejemplos de lo que instalamos en negocios como el tuyo.</p>
+      </div>
+
+      <div class="mt-14 grid gap-10 sm:grid-cols-3">
         {
-          BENEFITS.map((b) => (
-            <div>
-              <p class="font-display text-5xl font-black text-white">{b.value}</p>
-              <p class="mt-2 text-sm font-medium text-brand-100">{b.label}</p>
+          DEMOS.map((d) => (
+            <figure class="reveal flex flex-col items-center text-center transition duration-300 hover:-translate-y-1">
+              <div class="relative aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded-[2rem] border-[8px] border-ink-700 bg-ink-800 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/12">
+                <div class="pointer-events-none absolute top-2 left-1/2 z-10 h-3.5 w-16 -translate-x-1/2 rounded-full bg-black/90" aria-hidden="true"></div>
+                <video
+                  src={d.video}
+                  poster={d.poster}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-inview-play
+                  class="size-full object-cover"
+                  aria-label={d.title}
+                ></video>
+              </div>
+              <figcaption class="mt-5 max-w-[260px]">
+                <h3 class="text-lg font-extrabold text-white">{d.title}</h3>
+                <p class="mt-1 text-sm text-ink-300">{d.caption}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <p class="mt-10 text-center text-xs text-ink-400">Simulaciones ilustrativas.</p>
+    </div>
+  </section>
+
+  <!-- Antes y después -->
+  <section class="paper-section relative overflow-hidden border-b border-black/10 py-20 lg:py-24">
+    <div class="mx-auto max-w-5xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-black tracking-tight sm:text-5xl">Antes y después de Soluweb</h2>
+      </div>
+
+      <div class="mt-12 space-y-4">
+        {
+          BEFORE_AFTER.map((row) => (
+            <div class="reveal grid items-center gap-3 rounded-2xl border border-black/10 bg-white p-5 shadow-xs md:grid-cols-[1fr_auto_1fr] md:gap-6">
+              <p class="flex items-start gap-2.5 text-sm font-medium text-neutral-500">
+                <span class="mt-0.5 shrink-0 font-black text-red-500" aria-hidden="true">✕</span>
+                <span>{row.before}</span>
+              </p>
+              <span class="hidden text-lg font-black text-brand md:block" aria-hidden="true">→</span>
+              <p class="flex items-start gap-2.5 text-sm font-bold text-neutral-950">
+                <span class="mt-0.5 shrink-0 font-black text-brand" aria-hidden="true">✓</span>
+                <span>{row.after}</span>
+              </p>
             </div>
           ))
         }
       </div>
-      <p class="relative mt-8 text-xs text-brand-200">* Valor de referencia en procesos automatizables. Cada caso se mide en el diagnóstico inicial sin cargo.</p>
+
+      <div class="reveal mt-10 text-center">
+        <a
+          href={waLink(afterWaText)}
+          data-cms-wa
+          data-cms-wa-text={afterWaText}
+          target="_blank"
+          rel="noopener"
+          data-track="before_after_cta"
+          class="btn-primary !px-7 !py-4 !text-base"
+        >
+          Quiero el después →
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- NUEVA SECCIÓN: Capturas Flotantes de WhatsApp y Comentarios de Redes -->
-  <SocialProof />
-
-  <!-- Soluciones por industria -->
-  <section id="soluciones" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-    <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-      <div class="max-w-2xl">
-        <span class="eyebrow">Soluciones por rubro</span>
-        <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Automatizaciones probadas en tu industria</h2>
-      </div>
-      <p class="max-w-md text-ink-300">Ejemplos reales que implementamos todos los días. ¿Tu rubro tiene reglas propias? Lo armamos 100% a medida.</p>
+  <!-- Resultados / Casos -->
+  <section id="casos" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="reveal max-w-2xl">
+      <span class="eyebrow">Resultados</span>
+      <h2 class="mt-4 text-3xl font-black sm:text-4xl">Lo que ya construimos</h2>
     </div>
-    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+    <div id="cms-portfolio-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
-        INDUSTRIES.map((ind, i) => (
-          <div class="card reveal p-7 transition duration-300 hover:-translate-y-1 hover:border-brand/50">
-            <span class="font-display text-sm font-black text-brand-400">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-2 text-lg font-bold">{ind.name}</h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-ink-300">
-              {ind.items.map((it) => (
-                <li class="flex gap-2.5">
-                  <svg class="mt-0.5 size-4 shrink-0 text-spark" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" /></svg>
-                  {it}
-                </li>
-              ))}
-            </ul>
-          </div>
+        PORTFOLIO_CASES.filter((c) => c.visible).map((c) => (
+          <article class="studio-card reveal p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/60">
+            <p class="font-display text-xl font-black text-spark">{c.metric}</p>
+            <h3 class="mt-3 text-base font-bold text-white">{c.title}</h3>
+            <p class="mt-1.5 text-xs text-ink-400">{c.vertical}</p>
+          </article>
         ))
       }
     </div>
   </section>
 
   <!-- Proceso -->
-  <section id="proceso" class="relative isolate overflow-hidden border-y border-white/5 py-24">
-    {processBg && <Image src={processBg} alt="" widths={[1280, 1920]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-50" />}
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="reveal mx-auto max-w-2xl text-center">
-        <span class="eyebrow">Cómo trabajamos</span>
-        <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">De la idea al sistema funcionando, en 5 pasos</h2>
+  <section id="proceso" class="border-y border-white/10 bg-[#090B11] py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-black sm:text-4xl">Empezar es simple</h2>
       </div>
-      <ol class="mt-16 grid gap-5 md:grid-cols-5">
-        {
-          PROCESS.map((p) => (
-            <li class="card reveal relative p-6 transition hover:-translate-y-1 hover:border-brand/50">
-              <span class="skew-tag font-display text-sm font-black">{p.step}</span>
-              <h3 class="mt-5 text-lg font-bold">{p.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-300">{p.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+
+      <div class="relative mt-12">
+        <div
+          class="pointer-events-none absolute top-1/2 right-10 left-10 hidden h-px -translate-y-1/2 bg-gradient-to-r from-brand/15 via-brand/50 to-brand/15 md:block"
+          aria-hidden="true"
+        ></div>
+        <ol class="relative grid gap-6 md:grid-cols-3">
+          {
+            STEPS.map((p) => (
+              <li class="studio-card reveal p-7 transition duration-300 hover:-translate-y-1 hover:border-brand/50">
+                <span class="font-display text-4xl font-black text-brand-300">{p.step}</span>
+                <h3 class="mt-4 text-xl font-extrabold text-white">{p.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-300">{p.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="reveal mt-10 text-center">
+        <a
+          href={waLink(callWaText)}
+          data-cms-wa
+          data-cms-wa-text={callWaText}
+          target="_blank"
+          rel="noopener"
+          data-track="process_cta"
+          class="btn-primary !px-7 !py-4 !text-base"
+        >
+          Agendar mi charla de 15 min
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Nosotros -->
-  <section id="nosotros" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-8">
-    <div class="reveal relative">
-      <div class="absolute -inset-4 -z-10 -skew-x-6 rounded-[2rem] bg-brand/20 blur-2xl"></div>
+  <!-- Nosotros (compacto) -->
+  <section id="nosotros" class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[0.95fr_1.05fr] lg:px-8">
+    <div class="reveal">
       {about && (
-        <Image
-          src={about}
-          alt="Equipo de Soluweb desarrollando sistemas e inteligencia artificial para empresas"
-          widths={[600, 900]}
-          sizes="(min-width:1024px) 50vw, 100vw"
-          class="w-full rounded-[2rem] border border-white/10 shadow-2xl"
-        />
-      )}
-      <!-- Badge flotante sobre Nosotros -->
-      <div class="card absolute -bottom-5 right-4 hidden animate-float items-center gap-3 border-brand/40 bg-ink-900/95 px-4 py-3 shadow-2xl sm:flex">
-        <span class="grid size-9 place-items-center rounded-xl bg-brand font-display text-xs font-black text-white">AR</span>
-        <div>
-          <p class="text-xs font-bold text-white">Desde Tucumán para toda Argentina y LATAM</p>
-          <p class="text-[11px] text-emerald-400">Soporte directo por WhatsApp y Meet</p>
+        <div class="overflow-hidden rounded-3xl border border-white/15 bg-ink-800 shadow-2xl">
+          <Image
+            src={about}
+            alt="Equipo de Soluweb trabajando en el estudio"
+            widths={[480, 820]}
+            sizes="(min-width:768px) 44vw, 100vw"
+            class="aspect-[4/3] w-full object-cover"
+          />
         </div>
-      </div>
+      )}
     </div>
     <div class="reveal">
-      <span class="eyebrow">Nosotros</span>
-      <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">De crear webs a crear negocios que funcionan solos</h2>
-      <div class="mt-6 space-y-4 text-ink-300">
-        <p>
-          Soluweb nació en Tucumán diseñando sitios web, apps y experiencias digitales para emprendedores y PyMEs. En ese camino vimos algo claro: el mayor
-          problema de nuestros clientes no era la web, era <strong class="text-white">el tiempo y las ventas que perdían en tareas manuales</strong>.
-        </p>
-        <p>
-          Hoy combinamos esa experiencia en diseño gráfico y desarrollo de software con inteligencia artificial y automatización para construir soluciones
-          simples, medibles y 100% a medida. Hablamos tu idioma, entendemos tu negocio y te acompañamos después de cada entrega.
-        </p>
+      <span class="eyebrow">El estudio</span>
+      <h2 class="mt-4 text-3xl font-black sm:text-4xl">Hablás directo con quien lo hace</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-300">
+        Detrás de Soluweb hay personas, no un call center. Te atiende quien diseña y programa tu proyecto, desde Tucumán para toda Argentina y LATAM.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-200">
+          Tucumán → Argentina y LATAM
+        </span>
+        <span class="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-200">
+          Trato directo
+        </span>
+        <span class="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-200">
+          Soporte real
+        </span>
       </div>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {
-          [
-            ['Trato directo', 'Hablás siempre con quienes construyen tu sistema.'],
-            ['100% a medida', 'El software se adapta a tu empresa, no al revés.'],
-            ['Retorno medible', 'Enfocados en que vendas más y ahorres horas.'],
-            ['Acompañamiento real', 'Soporte continuo y evolución paso a paso.'],
-          ].map(([t, d]) => (
-            <li class="border-l-2 border-brand pl-4">
-              <p class="font-semibold text-white">{t}</p>
-              <p class="text-sm text-ink-400">{d}</p>
-            </li>
-          ))
-        }
-      </ul>
+
+      <a
+        href={waLink(aboutWaText)}
+        data-cms-wa
+        data-cms-wa-text={aboutWaText}
+        target="_blank"
+        rel="noopener"
+        data-track="about_cta"
+        class="btn-ghost mt-7 !py-3"
+      >
+        Hablemos por WhatsApp →
+      </a>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="mx-auto max-w-3xl px-5 py-24 lg:px-8">
+  <section id="faq" class="mx-auto max-w-3xl px-5 py-20 lg:px-8">
     <div class="reveal text-center">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Lo que todos nos preguntan antes de empezar</h2>
+      <h2 class="text-3xl font-black sm:text-4xl">Preguntas frecuentes</h2>
     </div>
-    <div class="mt-12 space-y-3">
+    <div id="cms-faq-list" class="mt-10 space-y-3">
       {
         FAQS.map((f) => (
-          <details class="card reveal group p-0 [&_summary::-webkit-details-marker]:hidden">
+          <details class="studio-card reveal group p-0 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer items-center justify-between gap-4 p-6 font-semibold text-white">
               {f.q}
               <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/5 transition group-open:rotate-45 group-open:bg-brand">+</span>
@@ -307,6 +419,29 @@ const faqLd = {
   </section>
 
   <Contact />
+
+  <script>
+    const videos = document.querySelectorAll<HTMLVideoElement>('video[data-inview-play]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      videos.forEach((v) => v.setAttribute('controls', ''));
+    } else if (videos.length) {
+      const vio = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      videos.forEach((v) => vio.observe(v));
+    }
+  </script>
 
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

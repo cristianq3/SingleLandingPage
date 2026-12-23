@@ -1,97 +1,233 @@
 ---
-import { SERVICES, SITE, waLink } from '../data/site';
+import { SITE, waLink } from '../data/site';
+
+const needs = [
+  { value: 'web-autor', service: 'Diseño y Desarrollo Web Personalizado', label: 'Una web nueva' },
+  { value: 'ia-automatizacion', service: 'Agentes y Soluciones de IA', label: 'WhatsApp / Instagram con IA' },
+  { value: 'crm-sistemas', service: 'Paneles CRM y Sistemas Web a Medida', label: 'CRM o sistema' },
+  { value: 'medios-streamers', service: 'Clipeadores y Noticias Automáticas con IA', label: 'Clips o noticias para mi medio' },
+  { value: 'otro', service: 'Consulta general', label: 'Otra cosa' },
+];
+
+const contactWaText = 'Hola Soluweb! Quiero contarles qué necesito para mi negocio.';
 ---
 
-<section id="contacto" class="relative isolate overflow-hidden py-24">
-  <div class="absolute bottom-0 left-1/2 -z-10 h-[500px] w-[1000px] -translate-x-1/2 rounded-full bg-brand/20 blur-[150px]"></div>
-  <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.1fr] lg:px-8">
+<section id="contacto" class="relative isolate overflow-hidden py-20 lg:py-24">
+  <div class="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[500px] w-[1000px] -translate-x-1/2 rounded-full bg-brand/20 blur-[150px]"></div>
+
+  <div class="mx-auto grid max-w-6xl items-start gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
     <div class="reveal">
-      <span class="eyebrow">Contacto</span>
-      <h2 class="mt-4 text-3xl font-extrabold sm:text-5xl">Contanos qué querés automatizar</h2>
-      <p class="mt-5 max-w-md text-lg text-ink-300">
-        Agendamos una llamada de diagnóstico <strong class="text-white">sin costo</strong> y te decimos qué se puede automatizar, cuánto tiempo vas a ahorrar y por dónde
-        conviene empezar.
-      </p>
-      <ul class="mt-10 space-y-4">
-        <li>
-          <a href={waLink()} target="_blank" rel="noopener" class="card flex items-center gap-4 p-5 transition hover:border-brand/60">
-            <span class="grid size-11 place-items-center rounded-xl bg-[#25D366]/15 text-[#25D366]">
-              <svg class="size-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.05 21.5a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36A9.43 9.43 0 1 1 12.05 21.5m8.03-17.46A11.34 11.34 0 0 0 2.22 17.73L.6 23.6l6.02-1.58A11.35 11.35 0 0 0 20.08 4.04"></path></svg>
-            </span>
-            <span><span class="block text-xs text-ink-400">WhatsApp</span><span class="font-semibold text-white">{SITE.whatsappDisplay}</span></span>
-          </a>
-        </li>
-        <li>
-          <a href={`mailto:${SITE.email}`} class="card flex items-center gap-4 p-5 transition hover:border-brand/60">
-            <span class="grid size-11 place-items-center rounded-xl bg-brand/20 text-brand-300">
-              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
-            </span>
-            <span><span class="block text-xs text-ink-400">Email</span><span class="font-semibold text-white">{SITE.email}</span></span>
-          </a>
-        </li>
-      </ul>
+      <h2 class="text-3xl font-black sm:text-5xl">¿Hablamos?</h2>
+      <p class="mt-4 max-w-md text-lg text-ink-300">Contanos qué necesitás y te respondemos hoy.</p>
+
+      <div class="mt-8 space-y-4">
+        <a
+          data-cms-wa
+          data-cms-wa-text={contactWaText}
+          href={waLink(contactWaText)}
+          target="_blank"
+          rel="noopener"
+          data-track="contact_wa_button"
+          class="flex w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 py-4 text-base font-extrabold text-[#06210f] shadow-lg shadow-[#25D366]/20 transition hover:brightness-105 sm:w-fit"
+        >
+          <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.05 21.5a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36A9.43 9.43 0 1 1 12.05 21.5m8.03-17.46A11.34 11.34 0 0 0 2.22 17.73L.6 23.6l6.02-1.58A11.35 11.35 0 0 0 20.08 4.04"></path>
+          </svg>
+          <span>Escribir por WhatsApp</span>
+        </a>
+
+        <a
+          data-cms-mailto
+          href={`mailto:${SITE.email}`}
+          class="studio-card flex max-w-sm items-center gap-4 p-4 transition hover:border-brand/60"
+        >
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand-300">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16v12H4z"></path>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+          </span>
+          <span>
+            <span class="block text-xs text-ink-400">Email</span>
+            <span data-cms="contact-email" class="font-semibold text-white">{SITE.email}</span>
+          </span>
+        </a>
+      </div>
     </div>
 
-    <form id="contact-form" class="card reveal space-y-5 p-7 sm:p-9" novalidate>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <label class="block">
-          <span class="text-sm font-medium text-ink-200">Nombre *</span>
-          <input name="nombre" required autocomplete="name" class="mt-2 w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none" placeholder="Tu nombre" />
-        </label>
-        <label class="block">
-          <span class="text-sm font-medium text-ink-200">Empresa</span>
-          <input name="empresa" autocomplete="organization" class="mt-2 w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none" placeholder="Nombre del negocio" />
-        </label>
-      </div>
-      <fieldset>
-        <legend class="text-sm font-medium text-ink-200">¿Qué te interesa? *</legend>
-        <div class="mt-3 flex flex-wrap gap-2">
-          {
-            SERVICES.map((s) => (
-              <label class="cursor-pointer">
-                <input type="checkbox" name="servicios" value={s.title} class="peer sr-only" />
-                <span class="inline-block rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-ink-200 transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300 hover:border-white/30">
-                  {s.title}
-                </span>
-              </label>
-            ))
-          }
+    <div class="studio-card reveal p-7 sm:p-9">
+      <form id="contact-form" class="space-y-5" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-medium text-ink-200">Tu nombre *</span>
+            <input
+              name="nombre"
+              required
+              autocomplete="name"
+              class="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+              placeholder="Ej: Martín Sosa"
+            />
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-ink-200">WhatsApp *</span>
+            <input
+              name="whatsapp"
+              type="tel"
+              required
+              autocomplete="tel"
+              class="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+              placeholder="+54 9 381 ..."
+            />
+          </label>
         </div>
-      </fieldset>
-      <label class="block">
-        <span class="text-sm font-medium text-ink-200">Contanos brevemente tu necesidad</span>
-        <textarea name="mensaje" rows="4" class="mt-2 w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none" placeholder="Ej: recibimos 100 consultas por día por WhatsApp y queremos responderlas automáticamente..."></textarea>
-      </label>
-      <p id="form-error" class="hidden text-sm text-red-400" role="alert"></p>
-      <button type="submit" class="btn-primary w-full !py-4 !text-base">
-        Enviar por WhatsApp
-        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4L15.6 11H2a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"></path></svg>
-      </button>
-      <p class="text-center text-xs text-ink-400">Respondemos en menos de 24 h hábiles.</p>
-    </form>
+
+        <fieldset>
+          <legend class="text-sm font-medium text-ink-200">¿Qué necesitás?</legend>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            {
+              needs.map((n, idx) => (
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="need"
+                    value={n.value}
+                    data-service={n.service}
+                    checked={idx === 0}
+                    class="peer sr-only"
+                  />
+                  <span class="inline-block rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-ink-200 transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white hover:border-white/30">
+                    {n.label}
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <label class="block">
+          <span class="sr-only">Mensaje opcional</span>
+          <textarea
+            name="mensaje"
+            rows="2"
+            class="w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white placeholder:text-ink-500 focus:border-brand focus:outline-none"
+            placeholder="Opcional: contanos tu idea en una línea"
+          ></textarea>
+        </label>
+
+        <p id="form-error" class="hidden text-sm text-red-400" role="alert"></p>
+
+        <button type="submit" id="contact-submit-btn" class="btn-primary w-full cursor-pointer !py-4 !text-base">
+          Enviar y seguir por WhatsApp
+          <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M11.3 3.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4L15.6 11H2a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div id="contact-success" class="hidden space-y-5 py-4">
+        <h3 class="text-2xl font-black text-white">¡Listo, <span id="success-name"></span>! Te escribimos hoy.</h3>
+        <p class="text-xs font-mono text-ink-400">Referencia: <span id="success-ticket">SW-0000</span></p>
+        <div class="flex flex-col gap-3 pt-1 sm:flex-row">
+          <a id="success-wa-btn" href="#" target="_blank" rel="noopener" class="btn-primary flex-1 justify-center">
+            Seguir por WhatsApp →
+          </a>
+          <button type="button" id="success-reset-btn" class="btn-ghost cursor-pointer">
+            Enviar otra consulta
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<script define:vars={{ phone: SITE.whatsapp }}>
-  const form = document.getElementById('contact-form');
+<script>
+  import { submitPublicLead, loadPublishedCMSConfig, type LeadVertical } from '../lib/crm-store';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const err = document.getElementById('form-error');
-  form.addEventListener('submit', (e) => {
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+  const successBox = document.getElementById('contact-success');
+  const ticketEl = document.getElementById('success-ticket');
+  const nameEl = document.getElementById('success-name');
+  const waBtn = document.getElementById('success-wa-btn') as HTMLAnchorElement | null;
+  const resetBtn = document.getElementById('success-reset-btn');
+
+  let activePhone = '543855861884';
+  loadPublishedCMSConfig()
+    .then((c) => {
+      if (c.contact?.whatsapp) activePhone = c.contact.whatsapp.replace(/\D/g, '') || activePhone;
+    })
+    .catch(() => {});
+
+  // Escuchar botones de pre-selección (por ejemplo, en /medios)
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest?.('[data-prefill-vertical]') as HTMLElement | null;
+    if (!btn || !form) return;
+    const vert = btn.getAttribute('data-prefill-vertical');
+    if (vert) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="need"][value="${vert}"]`);
+      if (radio) radio.checked = true;
+    }
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!form || !err) return;
+
     const data = new FormData(form);
     const nombre = String(data.get('nombre') || '').trim();
-    const empresa = String(data.get('empresa') || '').trim();
+    const whatsapp = String(data.get('whatsapp') || '').trim();
     const mensaje = String(data.get('mensaje') || '').trim();
-    const servicios = data.getAll('servicios');
-    const fail = (m) => { err.textContent = m; err.classList.remove('hidden'); };
-    if (!nombre) return fail('Por favor, completá tu nombre.');
-    if (!servicios.length) return fail('Elegí al menos un servicio.');
+    const selected = form.querySelector<HTMLInputElement>('input[name="need"]:checked');
+    const vertical = ((selected?.value || 'web-autor') as LeadVertical) || 'web-autor';
+    const service = selected?.dataset.service || 'Consulta general';
+
+    const fail = (m: string) => {
+      err.textContent = m;
+      err.classList.remove('hidden');
+    };
+
+    if (nombre.length < 2) return fail('Por favor, completá tu nombre.');
+    if (whatsapp.replace(/\D/g, '').length < 7) return fail('Ingresá un número de WhatsApp válido.');
     err.classList.add('hidden');
 
-    let txt = `Hola Soluweb! Soy *${nombre}*`;
-    if (empresa) txt += ` de *${empresa}*`;
-    txt += '.\nMe interesan:\n' + servicios.map((s) => `• ${s}`).join('\n');
-    if (mensaje) txt += `\n\n${mensaje}`;
-    txt += '\n\n¿Podemos agendar el diagnóstico gratis?';
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+
+    try {
+      const lead = await submitPublicLead({
+        nombre,
+        whatsapp,
+        vertical,
+        servicios: [service],
+        presupuesto: 'A definir en diagnóstico',
+        mensaje,
+        origen: 'Web · Contacto simple',
+      });
+
+      let txt = `Hola Soluweb! Soy *${nombre}* (Ref. ${lead.ticketCode}).\nMe interesa: ${service}.`;
+      if (mensaje) txt += `\n\n${mensaje}`;
+
+      if (ticketEl) ticketEl.textContent = lead.ticketCode || 'SW-OK';
+      if (nameEl) nameEl.textContent = nombre;
+      if (waBtn) waBtn.href = `https://wa.me/${activePhone}?text=${encodeURIComponent(txt)}`;
+
+      form.classList.add('hidden');
+      successBox?.classList.remove('hidden');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar y seguir por WhatsApp';
+      }
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    successBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
   });
 </script>

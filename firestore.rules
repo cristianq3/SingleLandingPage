@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          'cristianq3@gmail.com',
+          'soluweb@gmail.com',
+          'soluwebargentina@gmail.com'
+        ];
+    }
+
+    // Public website visitors can submit leads; only admin can read/update/delete
+    match /leads/{leadId} {
+      allow create: if request.resource.data.keys().hasAll(['nombre', 'createdAt'])
+                    && request.resource.data.nombre is string
+                    && request.resource.data.nombre.size() >= 2
+                    && request.resource.data.nombre.size() <= 160
+                    && request.resource.data.size() <= 25;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Public website reads live CMS configuration; only admin can modify
+    match /site_config/{docId} {
+      allow read: if docId == 'published';
+      allow write: if isAdmin();
+    }
+
+    // Public lightweight funnel telemetry (CTA clicks / pageviews); only admin reads
+    match /analytics_events/{eventId} {
+      allow create: if request.resource.data.keys().hasAll(['type', 'createdAt'])
+                    && request.resource.data.type is string
+                    && request.resource.data.type.size() <= 60
+                    && request.resource.data.size() <= 12;
+      allow read, delete: if isAdmin();
+    }
+
+    // Internal CRM settings, templates & webhooks
+    match /crm_settings/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

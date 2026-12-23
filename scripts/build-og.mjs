@@ -11,34 +11,54 @@ const load = (f) => {
   return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 };
 const black = load('Montserrat-Black.ttf');
+const bold = load('Montserrat-Bold.ttf');
 
 const W = 1200;
 const H = 630;
-const path = (font, text, x, y, size, fill) => {
+const renderChars = (font, text, x, y, size, fill) => {
   let cx = x;
-  const ds = [];
+  let out = '';
   for (const ch of text) {
     const g = font.charToGlyph(ch);
-    ds.push(g.getPath(cx, y, size).toPathData(1));
+    const d = g.getPath(cx, y, size).toPathData(1);
+    if (d) out += `<path d="${d}" fill="${fill}"/>`;
     cx += (g.advanceWidth / font.unitsPerEm) * size;
   }
-  return `<path d="${ds.join(" ")}" fill="${fill}"/>`;
+  return out;
 };
 
-const logo = readFileSync(join(root, 'public', 'brand', 'logo-dark-bg.svg'), 'utf8')
-  .replace(/width="\d+" height="\d+"/, 'width="300" height="92"');
+const measureText = (font, text, size) => {
+  let width = 0;
+  for (const ch of text) {
+    width += (font.charToGlyph(ch).advanceWidth / font.unitsPerEm) * size;
+  }
+  return width;
+};
+
+const logo = readFileSync(join(root, 'public', 'brand', 'logo-dark-bg.svg'), 'utf8').replace(
+  /width="\d+" height="\d+"/,
+  'width="300" height="92"'
+);
+
+const highlightText = 'menos trabajo';
+const highlightSize = 72;
+const highlightW = measureText(black, highlightText, highlightSize);
+const boxLeft = 96;
+const boxRight = boxLeft + highlightW + 44;
 
 const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0C0C0C" stop-opacity=".95"/><stop offset=".6" stop-color="#0C0C0C" stop-opacity=".55"/><stop offset="1" stop-color="#0C0C0C" stop-opacity="0"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0C0C0C" stop-opacity=".96"/><stop offset=".68" stop-color="#0C0C0C" stop-opacity=".72"/><stop offset="1" stop-color="#0C0C0C" stop-opacity=".22"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
-  ${path(black, 'Tu negocio,', 72, 300, 76, '#FFFFFF')}
-  <polygon points="86,402 112,318 492,318 466,402" fill="#0F33FF"/>
-  ${path(black, 'en piloto', 112, 384, 76, '#FFFFFF')}
-  ${path(black, 'automático.', 72, 470, 76, '#FFFFFF')}
-  ${path(black, 'IA · Automatización · CRM · Sistemas de gestión', 74, 548, 26, '#B3BFFF')}
+  ${renderChars(black, 'Más ventas,', 72, 286, 72, '#FFFFFF')}
+  <polygon points="78,396 ${boxLeft + 6},310 ${boxRight + 22},310 ${boxRight - 4},396" fill="#0F33FF"/>
+  ${renderChars(black, highlightText, boxLeft + 16, 376, highlightSize, '#FFF498')}
+  ${renderChars(black, 'manual.', 72, 472, 72, '#FFFFFF')}
+  ${renderChars(bold, 'Webs a Medida  ·  WhatsApp con IA  ·  CRM Propio  ·  Automatización', 74, 550, 22, '#B3BFFF')}
 </svg>`;
 
-const bg = await sharp(join(root, 'src', 'assets', 'img', 'og-bg.jpg')).resize(W, H, { fit: 'cover', position: 'right' }).toBuffer();
+const bg = await sharp(join(root, 'src', 'assets', 'img', 'og-bg.jpg'))
+  .resize(W, H, { fit: 'cover', position: 'right' })
+  .toBuffer();
 const logoPng = await sharp(Buffer.from(logo), { density: 200 }).resize({ width: 260 }).png().toBuffer();
 
 await sharp(bg)

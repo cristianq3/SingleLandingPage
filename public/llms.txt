@@ -1,0 +1,26 @@
+# Soluweb — Estudio de Diseño Web de Autor, Inteligencia Artificial & Media Tech
+
+> Sitio oficial: https://soluweb.com.ar
+> Ubicación: San Miguel de Tucumán, Argentina (proyectos para toda Argentina y LATAM)
+> Contacto directo: soluweb@gmail.com | WhatsApp +54 9 385 586-1884
+
+## Quiénes somos
+Soluweb es un estudio especializado en diseño y desarrollo web personalizado, soluciones aplicadas de Inteligencia Artificial, tecnología automatizada para medios digitales y streamers, y paneles CRM a medida integrados directamente dentro de cada sitio web.
+
+No utilizamos plantillas genéricas ni webs clones generadas en serie: cada proyecto cuenta con dirección de arte propia, arquitectura de alto rendimiento y control operativo total.
+
+## Servicios Principales
+1. **Diseño y Desarrollo Web Personalizado (Web de Autor):** Sitios corporativos, landings de alta conversión y plataformas web en Astro/Next.js con carga menor a 0.6s, SEO técnico avanzado (@graph JSON-LD) y panel de autogestión propio integrado.
+2. **Soluciones y Agentes de Inteligencia Artificial:** Asistentes conversacionales multicanal (Web, WhatsApp Cloud API, Instagram DM) entrenados con conocimiento RAG del negocio, capaces de entender audio/texto, calificar leads y coordinar agendas 24/7.
+3. **IA para Medios Digitales, Radios y Streamers:**
+   - **Clipeadores Automáticos IA:** Detección de momentos virales en transmisiones en vivo/podcasts, reencuadre vertical 9:16 y subtítulos dinámicos automáticos listos para Shorts, Reels y TikTok.
+   - **Noticias Automáticas:** Transformación de fuentes RSS, cables o audios de radio al aire en notas redactadas con tono editorial propio, SEO y placas gráficas automatizadas.
+4. **Paneles CRM y Sistemas Web a Medida:** Pipelines Kanban de leads, seguimiento comercial con plantillas WhatsApp, portales internos y plataformas de ticketing/turnos sin licencias mensuales en dólares por usuario.
+5. **Automatización de Procesos e Integraciones API:** Flujos en n8n, Make y webhooks conectando web, IA, CRM, pasarelas de pago y redes sociales.
+6. **Diseño UI, Branding Digital & Motion Graphics:** Sistemas visuales diferenciados, animación interactiva estilo Rive y kits completos para canales de YouTube y streaming.
+
+## Enlaces Útiles
+- Inicio y Laboratorio en Vivo: https://soluweb.com.ar/#laboratorio
+- Soluciones para Medios & Streamers: https://soluweb.com.ar/#medios
+- Contacto / Diagnóstico sin cargo: https://soluweb.com.ar/#contacto
+- Manual de Marca: https://soluweb.com.ar/marca

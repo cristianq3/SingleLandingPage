@@ -5,6 +5,11 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://soluweb.com.ar',
-  integrations: [sitemap({ filter: (page) => !page.includes('/marca') })],
+  compressHTML: true,
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/marca') && !page.includes('/panel'),
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

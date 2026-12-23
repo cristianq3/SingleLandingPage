@@ -21,13 +21,16 @@
   --color-ink-700: #1c1c1e;
   --color-ink-600: #282828;
   --color-ink-500: #3a3a3c;
-  --color-ink-400: #6b6b70;
-  --color-ink-300: #a1a1a6;
+  --color-ink-400: #76767e;
+  --color-ink-300: #a8a8b2;
   --color-ink-200: #d4d4d8;
   --color-spark: #fff498; /* Amarillo acento */
+  --color-paper: #f3f2ec; /* Papel editorial cálido */
+  --color-paper-ink: #0c0c0c;
 
   --font-display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float-slow 9s ease-in-out infinite;
@@ -38,15 +41,15 @@
 
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(0.6deg); }
+  50% { transform: translateY(-10px) rotate(0.4deg); }
 }
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-  50% { transform: translateY(-14px) rotate(0.8deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 @keyframes float-reverse {
-  0%, 100% { transform: translateY(-8px) rotate(0.8deg); }
-  50% { transform: translateY(8px) rotate(-0.8deg); }
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
 }
 @keyframes wave-bar {
   0%, 100% { transform: scaleY(0.35); }
@@ -64,7 +67,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     background: var(--color-ink);
     color-scheme: dark;
   }
@@ -73,7 +76,7 @@
   }
   h1, h2, h3, h4 {
     @apply font-display text-white;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   ::selection {
     background: var(--color-brand);
@@ -86,7 +89,7 @@
 }
 
 @layer components {
-  /* Paralelogramo: el motivo del logo */
+  /* Paralelogramo: motivo del logo Soluweb */
   .skew-tag {
     @apply relative inline-block px-3 text-white;
     isolation: isolate;
@@ -100,16 +103,46 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 bg-brand text-white shadow-[0_8px_30px_-6px_rgba(15,51,255,0.6)] hover:bg-brand-400 hover:shadow-[0_10px_40px_-4px_rgba(15,51,255,0.8)];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 bg-brand text-white shadow-[0_8px_30px_-6px_rgba(15,51,255,0.55)] hover:bg-brand-400 hover:shadow-[0_12px_36px_-4px_rgba(15,51,255,0.75)];
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 border border-white/15 bg-white/5 text-white backdrop-blur hover:border-white/30 hover:bg-white/10;
   }
   .card {
-    @apply rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur;
+    @apply rounded-3xl border border-white/10 bg-[#101218] backdrop-blur;
+  }
+  /* Superficie arquitectónica del estudio (no genérica) */
+  .studio-card {
+    @apply relative rounded-2xl border border-white/10 bg-[#101218];
+  }
+  .studio-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    width: 36px;
+    height: 3px;
+    background: var(--color-brand);
+    transform: skewX(-18deg);
+    opacity: 0.75;
+    transition: width 0.25s ease, opacity 0.25s ease;
+  }
+  .studio-card:hover::after {
+    width: 64px;
+    opacity: 1;
+  }
+  /* Banda editorial de alto contraste claro */
+  .paper-section {
+    background-color: var(--color-paper);
+    color: var(--color-paper-ink);
+  }
+  .paper-section h2,
+  .paper-section h3,
+  .paper-section h4 {
+    color: var(--color-paper-ink);
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.2em] text-brand-300 uppercase;
+    @apply inline-flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] text-brand-300 uppercase;
   }
   .eyebrow::before {
     content: '';
@@ -118,21 +151,12 @@
   }
   .grid-bg {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
     background-size: 56px 56px;
   }
   .text-gradient {
     @apply bg-gradient-to-r from-white via-brand-200 to-brand-400 bg-clip-text text-transparent;
-  }
-  /* Fondo sutil para pantallas tipo captura de WhatsApp Dark Mode */
-  .wa-chat-bg {
-    background-color: #0b141a;
-    background-image:
-      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
-      radial-gradient(rgba(15, 51, 255, 0.06) 1px, transparent 0);
-    background-size: 24px 24px;
-    background-position: 0 0, 12px 12px;
   }
   .wave-bar {
     transform-origin: center;
@@ -140,11 +164,28 @@
   }
 }
 
+/* Scrollbar limpio para Kanban y tablas del /panel */
+.kanban-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.kanban-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 51, 255, 0.7);
+}
+
 /* Animación de aparición al hacer scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .reveal.is-visible {
   opacity: 1;

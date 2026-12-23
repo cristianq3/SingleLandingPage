@@ -1,6 +1,9 @@
 {
-  "name": "Soluweb",
+  "name": "Soluweb — Diseño Web de Autor, IA & Media Tech",
   "short_name": "Soluweb",
+  "description": "Diseño web personalizado, soluciones de Inteligencia Artificial, clipeadores y noticias automáticas para medios y streamers, y paneles CRM integrados.",
+  "lang": "es-AR",
+  "start_url": "/",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
